@@ -9,3 +9,4 @@ out/
 *.jks
 *.keystore
 keystore.properties
+/podcast/

@@ -59,6 +59,16 @@ npm run content
 
 굵은 문장은 위쪽 "핵심 이야기"의 문장과 글자까지 같아야 합니다. 다르면 질문 번호와 함께 오류가 납니다.
 
+## 팟캐스트 만들기
+
+`.env.example`을 `.env`로 복사해 `GEMINI_API_KEY`를 적고, `content/podcast/`에 대본이 있는 질문 번호를 넣습니다. 결과는 `podcast/`에 저장됩니다. 실행할 때마다 Gemini 사용량이 듭니다.
+
+```bash
+npm run podcast -- 06-4
+```
+
+`.env`의 키는 이 명령만 씁니다. APK에는 들어가지 않습니다.
+
 ## 확인
 
 ```bash

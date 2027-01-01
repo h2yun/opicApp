@@ -14,6 +14,7 @@
     "test": "vitest run",
     "typecheck": "next typegen && tsc --noEmit",
     "android": "npm run build && cap sync android",
+    "podcast": "node --env-file-if-exists=.env scripts/podcast-gemini.mjs",
     "e2e": "node e2e/study.mjs"
   },
   "dependencies": {
