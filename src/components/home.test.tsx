@@ -1,0 +1,124 @@
+import { render, screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { beforeEach, expect, it, vi } from 'vitest'
+import { baseContent, db, loadContent, resetEdit } from '@/lib/db'
+import { localDate } from '@/lib/review'
+import { HomeScreen } from './HomeScreen'
+import { LoginForm, safeNext } from './LoginForm'
+import { ReviewScreen } from './ReviewScreen'
+import { QuestionEditor, StoryEditor } from './ScriptEditor'
+import { SettingsScreen } from './SettingsScreen'
+import { TopicScreen } from './TopicScreen'
+
+const replace = vi.fn()
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn(), replace }) }))
+
+beforeEach(async () => {
+  replace.mockReset()
+  await Promise.all(db.tables.map((t) => t.clear()))
+})
+const story2 = baseContent.stories[1]
+
+it('홈: 모든 주제를 연습한 질문 수와 함께 보여준다', async () => {
+  await db.attempts.bulkPut([
+    { id: 'a', questionId: '06-4', createdAt: 1, status: 'done' },
+    { id: 'b', questionId: '06-4', createdAt: 2, status: 'done' },
+  ])
+  render(<HomeScreen />)
+  const selected = await screen.findByRole('region', { name: '선택주제' })
+  expect(within(selected).getAllByRole('link')).toHaveLength(12)
+  expect(within(screen.getByRole('region', { name: '돌발주제' })).getAllByRole('link')).toHaveLength(8)
+  expect(within(selected).getByRole('link', { name: /공원가기/ })).toHaveTextContent('1/4')
+  expect(screen.getByRole('link', { name: /시작하기/ })).toHaveAttribute('href', '/question/01-1/listen')
+})
+
+it('주제: 별표 높은 순이고 이야기 이름이 보인다', () => {
+  render(<TopicScreen content={baseContent} topic={baseContent.topics[0]} attempts={[]} />)
+  const items = screen.getAllByRole('listitem')
+  expect(items.map((i) => within(i).getByRole('heading').textContent)).toEqual(['묘사', '습관', '경험', '변화'])
+  expect(items[2]).toHaveTextContent('검정치마 공연')
+  expect(items[0]).toHaveTextContent('준비 우선순위')
+})
+
+it('이야기 편집: 함께 바뀌는 질문을 알려주고 저장한다', async () => {
+  render(<StoryEditor content={baseContent} story={story2} />)
+  expect(screen.getByText(/질문 3개/)).toBeVisible()
+  const box = screen.getAllByRole('textbox')[0]
+  await userEvent.clear(box)
+  await userEvent.click(screen.getByRole('button', { name: '저장' }))
+  expect(await screen.findByRole('alert')).toHaveTextContent('빈 문장')
+  expect(await db.storyEdits.count()).toBe(0)
+  await userEvent.type(box, 'I was at my favorite park.')
+  await userEvent.click(screen.getByRole('button', { name: '저장' }))
+  await waitFor(async () => expect((await loadContent()).stories[1].sentences[0]).toBe('I was at my favorite park.'))
+  await userEvent.click(screen.getByRole('button', { name: '기본 대본으로 되돌리기' }))
+  await waitFor(() => expect(screen.getAllByRole('textbox')[0]).toHaveValue(story2.sentences[0]))
+  expect((await loadContent()).stories[1]).toEqual(story2)
+})
+
+it('대본 편집: 일반 문장만 고치고 이야기 문장은 그대로 둔다', async () => {
+  const q = baseContent.questions.find((q) => q.id === '06-4')!
+  render(<QuestionEditor content={baseContent} question={q} />)
+  const first = screen.getAllByRole('textbox', { name: /답변/ })[0]
+  await userEvent.clear(first)
+  await userEvent.type(first, 'Here is my story.')
+  await userEvent.click(screen.getByRole('button', { name: '저장' }))
+  await waitFor(async () => expect(await db.questionEdits.count()).toBe(1))
+  const saved = (await loadContent()).questions.find((x) => x.id === q.id)!
+  expect(saved.parts[0]).toEqual({ type: 'text', en: 'Here is my story.' })
+  expect(saved.parts.filter((p) => p.type === 'core')).toEqual(q.parts.filter((p) => p.type === 'core'))
+  await resetEdit(q.id)
+})
+
+it('대본 편집: 분석할 수 없게 긴 문장은 이유를 알려준다', async () => {
+  const q = baseContent.questions[0]
+  render(<QuestionEditor content={baseContent} question={q} />)
+  const box = screen.getAllByRole('textbox', { name: /답변/ })[0]
+  await userEvent.clear(box)
+  await userEvent.click(box)
+  await userEvent.paste('a '.repeat(310) + '.')
+  await userEvent.click(screen.getByRole('button', { name: '저장' }))
+  expect(await screen.findByRole('alert')).toHaveTextContent('600자')
+  expect(await db.questionEdits.count()).toBe(0)
+})
+
+it('복습: 원래 표현을 먼저 보여주고 확인 뒤에 고친 표현을 보여준다', async () => {
+  const today = localDate(new Date())
+  const item = { id: 'r', attemptId: 'a', original: 'I go', improved: 'I went', reason: '과거', step: 0, dueDate: today }
+  await db.reviews.bulkPut([item, { ...item, id: 'later', original: 'Later', dueDate: '2999-01-01' }])
+  render(<ReviewScreen />)
+  expect(await screen.findByText('I go')).toBeVisible()
+  expect(screen.queryByText('I went')).toBeNull()
+  expect(screen.queryByRole('button', { name: '맞음' })).toBeNull()
+  await userEvent.click(screen.getByRole('button', { name: '확인' }))
+  expect(screen.getByText('I went')).toBeVisible()
+  await userEvent.click(screen.getByRole('button', { name: '맞음' }))
+  expect(await screen.findByText(/오늘 복습을 마쳤어요/)).toBeVisible()
+  expect((await db.reviews.get('r'))?.step).toBe(1)
+  expect(screen.queryByText('Later')).toBeNull()
+})
+
+it('설정: 잘못된 백업 파일이면 이유를 알려준다', async () => {
+  render(<SettingsScreen />)
+  expect(screen.getByText(/이 기기에만 저장됩니다/)).toBeVisible()
+  await userEvent.upload(screen.getByLabelText('백업 가져오기'), new File(['{oops'], 'b.json', { type: 'application/json' }))
+  expect(await screen.findByRole('alert')).toHaveTextContent('백업 파일')
+})
+
+it('로그인: 틀리면 이유를 보여주고 맞으면 원래 화면으로 간다', async () => {
+  const fetchMock = vi.fn().mockResolvedValueOnce(Response.json({ error: { code: 'wrong_passcode', message: '암호가 맞지 않습니다.' } }, { status: 401 }))
+  vi.stubGlobal('fetch', fetchMock)
+  window.history.replaceState({}, '', '/login?next=%2Fattempt%2Fa1')
+  render(<LoginForm />)
+  await userEvent.type(screen.getByLabelText('접속 암호'), 'x')
+  await userEvent.click(screen.getByRole('button', { name: '들어가기' }))
+  expect(await screen.findByRole('alert')).toHaveTextContent('맞지 않습니다')
+  fetchMock.mockResolvedValueOnce(new Response(null, { status: 204 }))
+  await userEvent.click(screen.getByRole('button', { name: '들어가기' }))
+  await waitFor(() => expect(replace).toHaveBeenCalledWith('/attempt/a1'))
+})
+
+it('로그인: 다른 사이트 주소로는 보내지 않는다', () => {
+  for (const bad of ['//evil.com', 'https://evil.com', '/\\evil.com', null]) expect(safeNext(bad)).toBe('/')
+  expect(safeNext('/question/01-1/speak')).toBe('/question/01-1/speak')
+})

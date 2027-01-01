@@ -1,0 +1,50 @@
+'use client'
+import { useLiveQuery } from 'dexie-react-hooks'
+import Link from 'next/link'
+import { questionsUsing } from '@/lib/content'
+import { db } from '@/lib/db'
+import { isDue } from '@/lib/review'
+import { todayQuestion } from '@/lib/today'
+import { useContent } from '@/lib/use-content'
+import { Shell } from './Shell'
+import { TopicMap } from './TopicMap'
+
+export function HomeScreen() {
+  const content = useContent()
+  const attempts = useLiveQuery(() => db.attempts.toArray())
+  const due = useLiveQuery(async () => (await db.reviews.toArray()).filter((r) => isDue(r, new Date())).length)
+  if (!content || !attempts) return null
+  const today = todayQuestion(content, attempts)
+
+  return (
+    <Shell title="오픽 돌려쓰기" action={<Link href="/settings">설정</Link>}>
+      {today && (
+        <section className="today" aria-labelledby="today">
+          <h2 id="today">
+            오늘의 질문 <span>{content.topics.find((t) => t.id === today.topicId)?.name}</span>
+          </h2>
+          <p className="en">{today.question}</p>
+          <Link className="button primary" href={`/question/${today.id}/listen`}>
+            듣기부터 시작하기
+          </Link>
+        </section>
+      )}
+      <Link className="row" href="/review">
+        <span>오늘 복습할 표현</span>
+        <strong>{due ?? 0}개</strong>
+      </Link>
+      <TopicMap content={content} attempts={attempts} />
+      <section aria-labelledby="stories">
+        <h2 id="stories">돌려쓰는 이야기 {content.stories.length}개</h2>
+        <div className="rows">
+          {content.stories.map((s) => (
+            <Link key={s.id} className="row" href={`/core/${s.id}`}>
+              <span>{s.title}</span>
+              <span className="count">질문 {questionsUsing(content, s.id).length}개</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </Shell>
+  )
+}
