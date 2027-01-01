@@ -348,3 +348,33 @@ usePlayer(lines: { en: string; voice: 'A'|'B'; emotion: string }[]): { index: nu
 - [ ] **Step 3:** `grep -r "GEMINI_API_KEY\|APP_PASSCODE" .next/static`. 결과가 없어야 한다.
 - [ ] **Step 4:** `GEMINI_API_KEY`가 있으면 문장 분석, 음성 한 문장, 녹음 피드백을 한 번씩 실제로 호출한다. 키가 없으면 미확인으로 보고한다.
 - [ ] **Step 5:** README에 환경 변수, 실행, 배포, 휴대폰 홈 화면 추가 방법을 쓴다. 커밋 `Add end-to-end check and setup guide`.
+
+
+---
+
+## 추가: 안드로이드 APK로 전환
+
+위 Task 4의 서버 경로와 접속 암호, Task 7의 로그인 화면은 이 작업에서 없앤다.
+
+### Task 9: 서버 없이 동작하게 바꾸기
+
+**Files:**
+- Move: `src/lib/server/gemini.ts`, `src/lib/server/prompts.ts` → `src/lib/gemini/`
+- Create: `src/lib/gemini/client.ts`, `src/lib/api-key.ts`
+- Modify: `src/lib/api.ts`, `src/components/SettingsScreen.tsx`, `next.config.ts`(`output: 'export'`), 동적 경로 페이지
+- Delete: `src/app/api`, `src/lib/server`, 로그인 화면
+
+**Interfaces:** `getApiKey(): string | null`, `setApiKey(key: string): void`, `createClient(apiKey: string): GeminiClient`. `api.analyze`, `api.speech`, `api.feedback`의 모양은 그대로다.
+
+- [ ] 키가 없으면 요청하지 않고 `no_key` 오류와 설정으로 가는 안내를 보여준다.
+- [ ] 키는 `x-goog-api-key` 헤더로만 보내고, 오류 문구와 백업에 나오지 않는다.
+- [ ] 400/401/403의 키 오류는 `bad_key`, 429는 `rate_limited`, 연결 실패는 `network`로 구분한다. 60초 동안 답이 없으면 끊는다.
+- [ ] 정적 내보내기 결과로 전체 흐름 e2e가 통과한다.
+
+### Task 10: 안드로이드 앱
+
+**Files:** Create `capacitor.config.ts`, `android/`, `src/lib/share-file.ts`; Modify `README.md`
+
+- [ ] 마이크 권한을 선언하고 자동 백업을 끈다. 아이콘과 앱 이름을 넣는다.
+- [ ] 백업 내보내기는 안드로이드에서 공유 화면을 연다.
+- [ ] 서명한 release APK를 만들고 `apksigner verify`로 확인한다. APK 안에 API 키와 서명 키가 없어야 한다.
