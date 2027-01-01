@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** 스토리 하나를 여러 오픽 주제에 돌려 쓰며 듣기, 따라하기, 말하기, 피드백, 복습을 하는 1인용 휴대폰 웹앱을 만든다.
+**Goal:** 질문별 대본 62개와 핵심 이야기 6개로 듣기, 따라하기, 말하기, 피드백, 복습을 하는 1인용 휴대폰 웹앱을 만든다.
 
 **Architecture:** Next.js 서버는 상태가 없고 Gemini 호출과 접속 암호 확인만 한다. 학습 기록, 녹음, 생성 음성은 브라우저 IndexedDB에 둔다. 음성은 문장마다 따로 만들어 저장하므로 팟캐스트 연속 재생, 문장 탭, 따라하기가 같은 파일을 쓴다.
 
@@ -17,8 +17,9 @@
 - 모델은 `GEMINI_TEXT_MODEL`(기본 `gemini-3.8-flash`), `GEMINI_TTS_MODEL`(기본 `gemini-3.8-flash-tts`)로 바꾼다.
 - Gemini는 `ai.interactions.create`로 호출하고 항상 `store: false`를 넣는다.
 - 공식 등급을 예측하거나 표시하지 않는다. 발음에는 "참고용"을 붙인다.
-- 말하기 화면에는 전체 답변을 보여주지 않는다. 뼈대 4칸(상황, 사건, 감정, 현재 변화)만 보여준다.
-- 주제는 `music`, `cafe`, `park`, `walking`, `neighborhood`, `memorable` 여섯 개다.
+- 말하기 화면에는 전체 답변을 보여주지 않는다. 질문과 뼈대만 보여준다.
+- 기본 대본의 원본은 `content/scripts.md`다. 주제, 질문, 대본 문구를 코드에 따로 적지 않는다.
+- 별표는 "준비 우선순위"로 표시하고 출제 확률이라고 쓰지 않는다.
 - 자동 테스트는 실제 Gemini를 호출하지 않는다.
 
 ## Review Focus
@@ -27,20 +28,20 @@
 2. iPhone은 `audio/mp4`, Android는 `audio/webm;codecs=opus`로 녹음한다: 둘 다 전송돼야 한다. (Task 3)
 3. 마이크 거부 또는 말소리 없는 녹음: 이유를 알려야 하며 가짜 피드백을 만들면 안 된다. (Task 3, 6)
 4. 자정 전후 복습: UTC가 아니라 기기 날짜로 계산해야 한다. (Task 2)
-5. 잘못된 백업 파일 가져오기: 기존 기록이 바뀌면 안 된다. (Task 5)
+5. 잘못된 백업 파일 가져오기와 앱 업데이트: 기존 기록과 사용자가 고친 대본이 바뀌면 안 된다. (Task 5)
 
 ## File Structure
 
 | 파일 | 책임 |
 |---|---|
 | `src/lib/schema.ts` | Zod 스키마와 타입 |
-| `src/lib/topics.ts` | 주제 이름, 커버 여부 계산 |
-| `src/lib/sample-story.ts` | 인디밴드 예시 스토리 |
+| `scripts/build-content.ts` | `content/scripts.md`를 `src/content/content.json`으로 변환 |
+| `src/lib/content.ts` | 답변 조립, 이야기별 질문 찾기 |
 | `src/lib/review.ts` | 복습 간격 계산 |
 | `src/lib/server/gemini.ts` | Gemini 호출과 응답 검증 |
 | `src/lib/server/prompts.ts` | 프롬프트 |
 | `src/lib/server/auth.ts` | 접속 암호와 쿠키 |
-| `src/app/api/{login,story,speech,feedback}/route.ts` | 서버 경로 |
+| `src/app/api/{login,analyze,speech,feedback}/route.ts` | 서버 경로 |
 | `src/lib/db.ts`, `src/lib/backup.ts` | IndexedDB, 내보내기와 가져오기 |
 | `src/lib/api.ts` | 브라우저의 서버 호출 |
 | `src/lib/use-recorder.ts`, `src/lib/use-player.ts` | 녹음, 재생 |
@@ -48,67 +49,62 @@
 
 ---
 
-### Task 1: 프로젝트와 스토리 데이터
+### Task 1: 프로젝트와 대본 데이터
 
 **Files:**
-- Create: Next.js 기본 설정, `vitest.config.ts`, `.env.example`, `src/lib/schema.ts`, `src/lib/topics.ts`, `src/lib/sample-story.ts`
+- Create: Next.js 기본 설정, `vitest.config.ts`, `.env.example`, `src/lib/schema.ts`, `scripts/build-content.ts`, `src/content/content.json`(생성물), `src/lib/content.ts`
 - Modify: `README.md` (실행 방법)
-- Test: `src/lib/schema.test.ts`, `src/lib/topics.test.ts`
+- Test: `scripts/build-content.test.ts`, `src/lib/content.test.ts`
 
 **Interfaces:**
 - Produces:
 
 ```ts
-type TopicId = 'music'|'cafe'|'park'|'walking'|'neighborhood'|'memorable'
-type Line = { id: string; speaker: 'A'|'B'; en: string; ko: string; emotion: string;
-  tense: string; grammar: string; whyGood: string; howToReuse: string }
-type Sentence = { id: string; en: string; ko: string; keyPhrase: string }
-type Skeleton = { situation: string; event: string; feeling: string; change: string }
-type TopicVariant = { topic: TopicId; question: string; emphasis: string;
-  skeleton: Skeleton; answer: Sentence[] }
-type StoryInput = { artist: string; neighborhood: string; hobby: string; memo: string }
-type StoryDraft = { title: string; podcast: Line[]; variants: TopicVariant[] }
-type Story = StoryDraft & { id: string; createdAt: number; input: StoryInput }
+type Group = 'selected'|'surprise'|'roleplay'|'advanced'|'intro'
+type CoreStory = { id: string; title: string; keywords: string[]; sentences: string[] }
+type Topic = { id: string; name: string; group: Group }
+type Part = { type: 'text'; en: string } | { type: 'core'; storyId: string; index: number }
+type Question = { id: string; topicId: string; kind: string; priority: 1|2|3;
+  question: string; skeleton: string[]; parts: Part[] }
+type Content = { stories: CoreStory[]; topics: Topic[]; questions: Question[] }
+type Sentence = { en: string; storyId?: string }
+type LineAnalysis = { ko: string; tense: string; grammar: string; whyGood: string; howToReuse: string }
 type FeedbackPoint = { original: string; improved: string; reason: string }
 type Feedback = { heardSpeech: boolean; transcript: string; points: FeedbackPoint[];
   criteria: { tense: string; flow: string; expression: string; relevance: string; memorized: string };
   pronunciationNote: string }
-coveredTopics(stories: Story[]): Record<TopicId, string[]>  // 값은 스토리 제목
+parseScripts(markdown: string): Content
+answerSentences(content: Content, question: Question): Sentence[]
+questionsUsing(content: Content, storyId: string): Question[]
 ```
 
-- 각 타입의 Zod 스키마는 `storyDraftSchema`, `storySchema`, `storyInputSchema`, `feedbackSchema`로 내보낸다. 예시는 `sampleStory: Story`다.
+- Zod 스키마는 `contentSchema`, `lineAnalysisSchema`, `feedbackSchema`로 내보낸다.
+- 질문 id는 `주제순번-질문순번`이다(예: `01-4`). 이야기 id는 `1`~`6`이다.
 
-- [ ] **Step 1:** 빈 저장소에 Next.js, TypeScript, Vitest(jsdom), 위 의존성을 설정한다. `npm test`, `npm run build`, `npm run typecheck` 스크립트를 둔다.
-- [ ] **Step 2: 실패하는 테스트 작성**
+- [ ] **Step 1:** Next.js, TypeScript, Vitest(jsdom), 위 의존성을 설정한다. `test`, `typecheck`, `content`, `build` 스크립트를 두고 `build` 전에 `content`를 실행한다.
+- [ ] **Step 2: 실패하는 테스트 작성** (`content/scripts.md` 사용)
 
 ```ts
-it('예시 스토리는 스키마를 통과하고 여섯 주제를 커버한다', () => {
-  expect(storySchema.parse(sampleStory).podcast).toHaveLength(7)
-  expect(new Set(sampleStory.variants.map(v => v.topic)).size).toBe(6)
+it('주제 23개, 질문 62개, 이야기 6개를 읽는다', () => {
+  expect([c.topics.length, c.questions.length, c.stories.length]).toEqual([23, 62, 6])
+  expect(c.topics.filter(t => t.group === 'selected')).toHaveLength(12)
+  expect(c.topics.filter(t => t.group === 'surprise')).toHaveLength(8)
 })
-it('핵심 표현은 반드시 해당 문장 안에 있다', () => {
-  const bad = structuredClone(sampleStory)
-  bad.variants[0].answer[0].keyPhrase = 'not in sentence'
-  expect(storySchema.safeParse(bad).success).toBe(false)
+it('굵은 문장은 이야기 문장 참조가 된다', () => {
+  const q = c.questions.find(q => q.id === '01-4')!
+  expect(q.parts.filter(p => p.type === 'core')).toHaveLength(3)
+  expect(answerSentences(c, q).some(s => s.en === c.stories[0].sentences[0])).toBe(true)
 })
-it('같은 주제가 두 번 나오면 거부한다', () => {
-  const bad = structuredClone(sampleStory)
-  bad.variants[1].topic = bad.variants[0].topic
-  expect(storySchema.safeParse(bad).success).toBe(false)
-})
-it('고칠 점이 4개면 거부한다', () => {
-  const p = { original: 'I go', improved: 'I went', reason: '과거' }
-  const f = { heardSpeech: true, transcript: 'I go', points: [p, p, p, p],
-    criteria: { tense: '', flow: '', expression: '', relevance: '', memorized: '' }, pronunciationNote: '' }
-  expect(feedbackSchema.safeParse(f).success).toBe(false)
-})
-it('빈 주제는 빈 배열이다', () => expect(coveredTopics([]).park).toEqual([]))
+it('이야기 2는 카페, 공원, 걷기, 날씨 질문에 쓰인다', () =>
+  expect(questionsUsing(c, '2').map(q => q.id)).toEqual(['05-3', '06-4', '07-3', '17-2']))
+it('이야기에 없는 굵은 문장은 질문 id와 함께 오류를 낸다', () =>
+  expect(() => parseScripts(md.replace('**A couple of years ago', '**Years ago'))).toThrow(/01-4/))
 ```
 
 - [ ] **Step 3:** `npm test` 실행. 모듈이 없어 FAIL.
-- [ ] **Step 4:** 스키마, 주제, 예시를 구현한다. 예시 팟캐스트는 사용자가 준 7문장과 분석을 그대로 쓴다. 단, 점수를 보장하거나 채점관의 선호를 단정하는 표현은 뺀다. 주제별 1인 답변은 6~9문장이고 오프닝과 강조점이 서로 다르다.
+- [ ] **Step 4:** 변환기와 조립 함수를 구현한다. 일반 문장은 `Intl.Segmenter('en', { granularity: 'sentence' })`로 나눈다.
 - [ ] **Step 5:** `npm test && npm run typecheck && npm run build` 모두 PASS.
-- [ ] **Step 6:** 커밋 `Add project setup and story data model`.
+- [ ] **Step 6:** 커밋 `Add project setup and script content`.
 
 ### Task 2: 복습 간격
 
@@ -165,9 +161,9 @@ type GeminiClient = { interactions: { create(req: object): Promise<{
   output_text?: string; output_audio?: { data?: string; mime_type?: string } }> } }
 class GeminiError extends Error { code: 'no_key'|'bad_response'|'rate_limited'|'upstream' }
 getClient(): GeminiClient  // 키가 없으면 no_key
-generateStory(client: GeminiClient, input: StoryInput): Promise<StoryDraft>
+analyzeLine(client: GeminiClient, args: { sentence: string; question: string }): Promise<LineAnalysis>
 synthesize(client: GeminiClient, text: string, voice: 'A'|'B', emotion: string): Promise<{ data: string; mimeType: string }>
-analyzeSpeech(client: GeminiClient, args: { audio: string; mimeType: string; question: string; skeleton: Skeleton }): Promise<Feedback>
+analyzeSpeech(client: GeminiClient, args: { audio: string; mimeType: string; question: string; skeleton: string[]; script: string }): Promise<Feedback>
 normalizeAudioMime(mime: string): 'audio/webm'|'audio/m4a'|'audio/ogg'|'audio/wav'|null
 ```
 
@@ -177,8 +173,8 @@ normalizeAudioMime(mime: string): 'audio/webm'|'audio/m4a'|'audio/ogg'|'audio/wa
 expect(normalizeAudioMime('audio/webm;codecs=opus')).toBe('audio/webm')
 expect(normalizeAudioMime('audio/mp4')).toBe('audio/m4a')
 expect(normalizeAudioMime('video/mp4')).toBeNull()
-// generateStory: 정상 JSON이면 StoryDraft. 깨진 JSON이면 한 번만 더 요청하고 bad_response
-await expect(generateStory(badClient, input)).rejects.toMatchObject({ code: 'bad_response' })
+// analyzeLine: 정상 JSON이면 LineAnalysis. 깨진 JSON이면 한 번만 더 요청하고 bad_response
+await expect(analyzeLine(badClient, { sentence: 'Hi.', question: 'Q' })).rejects.toMatchObject({ code: 'bad_response' })
 expect(badClient.interactions.create).toHaveBeenCalledTimes(2)
 // 모든 호출
 expect(create.mock.calls.every(([r]) => r.store === false)).toBe(true)
@@ -194,21 +190,21 @@ await expect(synthesize(limitedClient, 'Hi', 'A', 'casual')).rejects.toMatchObje
   - JSON 응답은 `response_format: { type: 'text', mime_type: 'application/json', schema: z.toJSONSchema(...) }`로 요청하고 Zod로 다시 검증한다.
   - 음성은 `response_format: { type: 'audio', mime_type: 'audio/mp3' }`와 `generation_config.speech_config`를 쓴다. A는 `Kore`, B는 `Puck`이다.
   - 녹음은 `{ type: 'audio', data, mime_type }` 입력으로 보낸다.
-  - 스토리 프롬프트: 팟캐스트 6~8문장, 여섯 주제, 답변 6~9문장. 사용자 메모에 없는 실제 가수의 사실은 만들지 않는다.
-  - 피드백 프롬프트: 스펙의 다섯 기준, 고칠 점 최대 3개, 한국어 설명, 등급 언급 금지. `original`은 전사문에서 그대로 가져온다.
-- [ ] **Step 4:** 테스트와 `npm run typecheck` PASS. 커밋 `Add Gemini story, speech and feedback calls`.
+  - 분석 프롬프트: 한국어로 항목마다 1~2문장. 점수를 보장하거나 채점관의 선호를 단정하지 않는다.
+  - 피드백 프롬프트: 대본은 외운 티를 판단할 때만 참고하고, 대본과 다르다는 이유로 지적하지 않는다. 스펙의 다섯 기준, 고칠 점 최대 3개, 한국어 설명, 등급 언급 금지. `original`은 전사문에서 그대로 가져온다.
+- [ ] **Step 4:** 테스트와 `npm run typecheck` PASS. 커밋 `Add Gemini analysis, speech and feedback calls`.
 
 ### Task 4: 접속 암호와 서버 경로
 
-**Files:** Create `src/lib/server/auth.ts`, `src/app/api/login/route.ts`, `src/app/api/story/route.ts`, `src/app/api/speech/route.ts`, `src/app/api/feedback/route.ts`; Test `src/app/api/routes.test.ts`
+**Files:** Create `src/lib/server/auth.ts`, `src/app/api/login/route.ts`, `src/app/api/analyze/route.ts`, `src/app/api/speech/route.ts`, `src/app/api/feedback/route.ts`; Test `src/app/api/routes.test.ts`
 
 **Interfaces:**
 - Consumes: Task 3 함수
 - Produces:
   - `POST /api/login` `{ passcode }`: 204와 `opic_session` 쿠키(HttpOnly, SameSite=Strict, 운영에서 Secure, 90일)
-  - `POST /api/story` `StoryInput`: `StoryDraft`
+  - `POST /api/analyze` `{ sentence, question }`: `LineAnalysis`
   - `POST /api/speech` `{ text, voice, emotion }`: 음성 바이트
-  - `POST /api/feedback` FormData `audio, question, skeleton`: `Feedback`
+  - `POST /api/feedback` FormData `audio, question, skeleton, script`: `Feedback`
   - 오류 본문: `{ error: { code: string; message: string } }`, message는 한국어
   - `createSession(passcode: string): string`, `isAuthorized(req: Request): boolean`
 
@@ -216,7 +212,7 @@ await expect(synthesize(limitedClient, 'Hi', 'A', 'casual')).rejects.toMatchObje
   - 쿠키 없음: 세 Gemini 경로 모두 401, Gemini 호출 0회
   - 틀린 암호: 401. 맞는 암호: 204, 쿠키 값에 암호 원문 없음
   - 운영 환경에서 `APP_PASSCODE` 없음: 503 `not_configured`
-  - 잘못된 본문: 400. 600자 초과 `text`: 400
+  - 잘못된 본문: 400. 600자 초과 `text`나 `sentence`: 400
   - 4MB 초과 녹음: 413. 지원하지 않는 형식: 415
   - `no_key`: 503, `rate_limited`: 429, `bad_response`와 `upstream`: 502
 - [ ] **Step 2:** `npx vitest run src/app/api/routes.test.ts`. FAIL.
@@ -232,15 +228,19 @@ await expect(synthesize(limitedClient, 'Hi', 'A', 'casual')).rejects.toMatchObje
 - Produces:
 
 ```ts
-type Attempt = { id: string; storyId: string; topic: TopicId; createdAt: number;
+type Attempt = { id: string; questionId: string; createdAt: number;
   audio?: Blob; status: 'pending'|'done'|'failed'; feedback?: Feedback }
-db  // Dexie 테이블: stories, attempts, reviews, speech
-saveAttempt(a: { storyId: string; topic: TopicId; audio: Blob }): Promise<string>
+db  // Dexie 테이블: storyEdits, questionEdits, attempts, reviews, speech, analyses
+saveAttempt(a: { questionId: string; audio: Blob }): Promise<string>
 requestFeedback(attemptId: string): Promise<Attempt>
 getSpeech(text: string, voice: 'A'|'B', emotion: string): Promise<Blob>
+loadContent(): Promise<Content>  // 기본 대본에 사용자가 고친 것을 덮는다
+saveStoryEdit(story: CoreStory): Promise<void>
+saveQuestionEdit(question: Question): Promise<void>
+resetEdit(id: string): Promise<void>
+getAnalysis(sentence: string, question: string): Promise<LineAnalysis>
 exportBackup(): Promise<string>
 importBackup(json: string): Promise<void>
-api.story(input: StoryInput): Promise<StoryDraft>
 api.login(passcode: string): Promise<void>
 class ApiError extends Error { code: string }
 ```
@@ -249,7 +249,7 @@ class ApiError extends Error { code: string }
 
 ```ts
 it('피드백이 실패해도 녹음이 남고 다시 요청할 수 있다', async () => {
-  const id = await saveAttempt({ storyId: 's', topic: 'park', audio })
+  const id = await saveAttempt({ questionId: '06-4', audio })
   failFetchOnce()
   await expect(requestFeedback(id)).rejects.toBeInstanceOf(ApiError)
   const saved = await db.attempts.get(id)
@@ -263,29 +263,35 @@ it('같은 문장은 음성을 한 번만 요청한다', async () => {
   expect(fetch).toHaveBeenCalledTimes(1)
 })
 it('잘못된 백업은 기존 기록을 바꾸지 않는다', async () => {
-  await db.stories.put(sampleStory)
-  await expect(importBackup('{"version":1,"stories":[{}]}')).rejects.toThrow()
-  expect(await db.stories.count()).toBe(1)
+  await saveStoryEdit(edited)
+  await expect(importBackup('{"version":1,"storyEdits":[{}]}')).rejects.toThrow()
+  expect(await db.storyEdits.count()).toBe(1)
 })
 it('내보낸 백업을 다시 가져올 수 있고 음성은 빠진다', async () => {
-  await db.stories.put(sampleStory)
-  await saveAttempt({ storyId: sampleStory.id, topic: 'park', audio })
+  await saveStoryEdit(edited)
+  await saveAttempt({ questionId: '06-4', audio })
   const json = await exportBackup()
-  await db.stories.clear(); await db.attempts.clear()
+  await db.storyEdits.clear(); await db.attempts.clear()
   await importBackup(json)
-  expect(await db.stories.get(sampleStory.id)).toEqual(sampleStory)
+  expect((await loadContent()).stories[1]).toEqual(edited)
   expect((await db.attempts.toArray())[0].audio).toBeUndefined()
+})
+it('이야기 문장을 고치면 그 문장을 쓰는 답변이 모두 바뀐다', async () => {
+  await saveStoryEdit(edited)  // 이야기 2의 첫 문장을 'It was a clear day.'로 변경
+  const c = await loadContent()
+  for (const q of questionsUsing(c, '2'))
+    expect(answerSentences(c, q).map(s => s.en)).toContain('It was a clear day.')
 })
 ```
 
 - [ ] **Step 2:** `npx vitest run src/lib/db.test.ts src/lib/backup.test.ts`. FAIL.
-- [ ] **Step 3:** 구현한다. 가져오기는 전체 검증 후 한 트랜잭션에서 같은 id를 덮어쓰고 나머지는 유지한다. 첫 실행 때 예시 스토리를 넣는다.
+- [ ] **Step 3:** 구현한다. 가져오기는 전체 검증 후 한 트랜잭션에서 같은 id를 덮어쓰고 나머지는 유지한다. 고친 대본만 따로 저장하므로 기본 대본이 업데이트돼도 남는다. 이야기 문장 수는 고칠 때 바꿀 수 없다.
 - [ ] **Step 4:** 테스트 PASS. 커밋 `Add on-device storage and backup`.
 
 ### Task 6: 학습 흐름 화면
 
 **Files:**
-- Create: `src/lib/use-recorder.ts`, `src/lib/use-player.ts`, `src/app/story/[id]/listen/page.tsx`, `src/app/story/[id]/shadow/page.tsx`, `src/app/story/[id]/speak/page.tsx`, `src/app/attempt/[id]/page.tsx`, `src/components/{LineAnalysis,Blank,SkeletonCard,FeedbackView}.tsx`
+- Create: `src/lib/use-recorder.ts`, `src/lib/use-player.ts`, `src/app/question/[id]/listen/page.tsx`, `src/app/question/[id]/shadow/page.tsx`, `src/app/question/[id]/speak/page.tsx`, `src/app/attempt/[id]/page.tsx`, `src/components/{LineAnalysis,Blank,SkeletonCard,FeedbackView}.tsx`
 - Test: `src/components/study.test.tsx`, `src/lib/use-recorder.test.ts`
 
 **Interfaces:**
@@ -301,8 +307,9 @@ usePlayer(lines: { en: string; voice: 'A'|'B'; emotion: string }[]): { index: nu
 
 - [ ] **Step 1: 실패하는 테스트 작성**
   - 문장을 탭하면 해석, 시제, 문법 포인트, 좋은 이유, 실전 응용 다섯 항목이 보인다.
-  - 빈칸 모드에서는 `keyPhrase`가 보이지 않고, 탭하면 보인다.
-  - 말하기 화면에는 질문과 뼈대 4칸이 있고 `answer`의 영어 문장은 DOM에 없다.
+  - 가리기 모드에서는 핵심 이야기 문장이 보이지 않고, 탭하면 보인다.
+  - 듣기는 질문을 B 목소리, 답변을 A 목소리로 차례로 재생한다.
+  - 말하기 화면에는 질문과 뼈대가 있고 답변의 영어 문장은 DOM에 없다.
   - `getUserMedia`가 `NotAllowedError`를 내면 상태가 `denied`이고 마이크 허용 방법이 보인다.
   - `heardSpeech: false`면 "말소리를 듣지 못했어요"와 다시 녹음 버튼만 보인다.
   - 실패한 시도를 열면 녹음 재생과 "다시 분석" 버튼이 보인다.
@@ -311,25 +318,26 @@ usePlayer(lines: { en: string; voice: 'A'|'B'; emotion: string }[]): { index: nu
 - [ ] **Step 3:** 구현한다. 녹음은 32kbps, 최대 3분이다. 녹음 종료 직후 `saveAttempt`를 먼저 하고 피드백을 요청한다. 말하기 화면에 "녹음은 분석을 위해 Gemini로 전송됩니다"를 표시한다. 네 단계는 다음 단계 버튼으로 이어진다.
 - [ ] **Step 4:** 테스트 PASS. 커밋 `Add listen, shadow, speak and feedback screens`.
 
-### Task 7: 홈, 스토리 만들기, 복습, 설정
+### Task 7: 홈, 주제, 대본 고치기, 복습, 설정
 
 **Files:**
-- Create: `src/app/page.tsx`, `src/app/story/new/page.tsx`, `src/app/review/page.tsx`, `src/app/settings/page.tsx`, `src/app/login/page.tsx`, `src/components/{TopicMap,StoryPreview}.tsx`, `src/app/manifest.ts`
-- Test: `src/components/home.test.tsx`
+- Create: `src/app/page.tsx`, `src/app/topic/[id]/page.tsx`, `src/app/question/[id]/edit/page.tsx`, `src/app/core/[id]/page.tsx`, `src/app/review/page.tsx`, `src/app/settings/page.tsx`, `src/app/login/page.tsx`, `src/components/{TopicMap,ScriptEditor}.tsx`, `src/lib/today.ts`, `src/app/manifest.ts`
+- Test: `src/lib/today.test.ts`, `src/components/home.test.tsx`
 
 **Interfaces:**
-- Consumes: `coveredTopics`, `isDue`, `gradeReview`, `api`, `db`, 백업 함수
-- Produces: `todayStory(stories: Story[], attempts: Attempt[]): Story | undefined` (`src/lib/today.ts`). 가장 오래 연습하지 않은 스토리를 고른다.
+- Consumes: `loadContent`, `questionsUsing`, `isDue`, `gradeReview`, `api`, `db`, 편집과 백업 함수
+- Produces: `todayQuestion(content: Content, attempts: Attempt[]): Question | undefined`. 연습하지 않은 질문을 별표 높은 순, 대본 순으로 고른다. 모두 연습했으면 마지막 연습이 가장 오래된 질문을 고른다.
 
 - [ ] **Step 1: 실패하는 테스트 작성**
-  - `todayStory`: 연습 기록이 없는 스토리가 먼저다. 모두 있으면 마지막 연습이 가장 오래된 것이다. 빈 목록이면 `undefined`다.
-  - 지도에는 여섯 주제가 모두 있고 빈 주제에는 "비어 있음"이 보인다.
-  - 생성된 스토리는 "저장"을 누르기 전에는 `db.stories`에 없다.
-  - 생성 실패 뒤에도 입력값이 남아 있다.
+  - `todayQuestion`: 기록이 없으면 `01-1`이다. `01-1`을 연습했으면 `01-2`다. 질문이 없으면 `undefined`다.
+  - 지도에는 선택주제 12개와 돌발주제 8개가 "연습한 질문 수/전체 질문 수"와 함께 보인다.
+  - 주제 화면은 별표 높은 순이고 이야기가 쓰인 질문에 이야기 이름이 보인다.
+  - 이야기 편집 화면은 함께 바뀌는 질문 수를 저장 전에 보여준다.
+  - 빈 문장은 저장되지 않고, "기본 대본으로 되돌리기"를 누르면 원래 문장이 나온다.
   - 복습은 `original`을 먼저 보여주고, 확인을 누른 뒤 `improved`와 맞음/틀림 버튼을 보여준다.
-- [ ] **Step 2:** `npx vitest run src/components/home.test.tsx`. FAIL.
+- [ ] **Step 2:** `npx vitest run src/lib/today.test.ts src/components/home.test.tsx`. FAIL.
 - [ ] **Step 3:** 구현한다. 서버가 401을 주면 `/login`으로 보내고, 로그인 뒤 원래 화면으로 돌아온다. 설정에는 내보내기, 가져오기, "기록은 이 기기에만 저장됩니다" 안내를 둔다.
-- [ ] **Step 4:** 테스트 PASS. 커밋 `Add home, story creation, review and settings`.
+- [ ] **Step 4:** 테스트 PASS. 커밋 `Add home, topics, script editing, review and settings`.
 
 ### Task 8: 전체 흐름 확인
 
@@ -338,5 +346,5 @@ usePlayer(lines: { en: string; voice: 'A'|'B'; emotion: string }[]): { index: nu
 - [ ] **Step 1:** 사전 설치된 Playwright로 스크립트를 작성한다. 390x844 화면, 가짜 마이크, `/api/*` 응답 가로채기를 쓴다. 홈, 듣기, 따라하기, 녹음, 피드백, 복습 저장, 새로고침 후 기록 유지를 차례로 확인한다. 가로 스크롤이나 콘솔 오류가 있으면 실패한다.
 - [ ] **Step 2:** `npm run build && npm start` 상태에서 `node e2e/study.mjs`. 끝에 `PASS`가 나온다.
 - [ ] **Step 3:** `grep -r "GEMINI_API_KEY\|APP_PASSCODE" .next/static`. 결과가 없어야 한다.
-- [ ] **Step 4:** `GEMINI_API_KEY`가 있으면 스토리 생성, 음성 한 문장, 녹음 피드백을 한 번씩 실제로 호출한다. 키가 없으면 미확인으로 보고한다.
+- [ ] **Step 4:** `GEMINI_API_KEY`가 있으면 문장 분석, 음성 한 문장, 녹음 피드백을 한 번씩 실제로 호출한다. 키가 없으면 미확인으로 보고한다.
 - [ ] **Step 5:** README에 환경 변수, 실행, 배포, 휴대폰 홈 화면 추가 방법을 쓴다. 커밋 `Add end-to-end check and setup guide`.
