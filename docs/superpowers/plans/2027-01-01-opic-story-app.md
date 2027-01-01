@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** 질문별 대본 62개와 핵심 이야기 6개로 듣기, 따라하기, 말하기, 피드백, 복습을 하는 1인용 휴대폰 웹앱을 만든다.
+**Goal:** 질문별 대본 62개와 핵심 이야기 7개로 듣기, 따라하기, 말하기, 피드백, 복습을 하는 1인용 휴대폰 웹앱을 만든다.
 
 **Architecture:** Next.js 서버는 상태가 없고 Gemini 호출과 접속 암호 확인만 한다. 학습 기록, 녹음, 생성 음성은 브라우저 IndexedDB에 둔다. 음성은 문장마다 따로 만들어 저장하므로 팟캐스트 연속 재생, 문장 탭, 따라하기가 같은 파일을 쓴다.
 
@@ -79,14 +79,14 @@ questionsUsing(content: Content, storyId: string): Question[]
 ```
 
 - Zod 스키마는 `contentSchema`, `lineAnalysisSchema`, `feedbackSchema`로 내보낸다.
-- 질문 id는 `주제순번-질문순번`이다(예: `01-4`). 이야기 id는 `1`~`6`이다.
+- 질문 id는 `주제순번-질문순번`이다(예: `01-4`). 이야기 id는 `1`~`7`이다.
 
 - [ ] **Step 1:** Next.js, TypeScript, Vitest(jsdom), 위 의존성을 설정한다. `test`, `typecheck`, `content`, `build` 스크립트를 두고 `build` 전에 `content`를 실행한다.
 - [ ] **Step 2: 실패하는 테스트 작성** (`content/scripts.md` 사용)
 
 ```ts
-it('주제 23개, 질문 62개, 이야기 6개를 읽는다', () => {
-  expect([c.topics.length, c.questions.length, c.stories.length]).toEqual([23, 62, 6])
+it('주제 23개, 질문 62개, 이야기 7개를 읽는다', () => {
+  expect([c.topics.length, c.questions.length, c.stories.length]).toEqual([23, 62, 7])
   expect(c.topics.filter(t => t.group === 'selected')).toHaveLength(12)
   expect(c.topics.filter(t => t.group === 'surprise')).toHaveLength(8)
 })
@@ -95,8 +95,8 @@ it('굵은 문장은 이야기 문장 참조가 된다', () => {
   expect(q.parts.filter(p => p.type === 'core')).toHaveLength(3)
   expect(answerSentences(c, q).some(s => s.en === c.stories[0].sentences[0])).toBe(true)
 })
-it('이야기 2는 카페, 공원, 걷기, 날씨 질문에 쓰인다', () =>
-  expect(questionsUsing(c, '2').map(q => q.id)).toEqual(['05-3', '06-4', '07-3', '17-2']))
+it('이야기 2는 공원, 걷기, 조깅 질문에 쓰인다', () =>
+  expect(questionsUsing(c, '2').map(q => q.id)).toEqual(['06-4', '07-3', '08-3']))
 it('이야기에 없는 굵은 문장은 질문 id와 함께 오류를 낸다', () =>
   expect(() => parseScripts(md.replace('**A couple of years ago', '**Years ago'))).toThrow(/01-4/))
 ```
@@ -277,10 +277,10 @@ it('내보낸 백업을 다시 가져올 수 있고 음성은 빠진다', async 
   expect((await db.attempts.toArray())[0].audio).toBeUndefined()
 })
 it('이야기 문장을 고치면 그 문장을 쓰는 답변이 모두 바뀐다', async () => {
-  await saveStoryEdit(edited)  // 이야기 2의 첫 문장을 'It was a clear day.'로 변경
+  await saveStoryEdit(edited)  // 이야기 2의 첫 문장을 'I was at my favorite park.'로 변경
   const c = await loadContent()
   for (const q of questionsUsing(c, '2'))
-    expect(answerSentences(c, q).map(s => s.en)).toContain('It was a clear day.')
+    expect(answerSentences(c, q).map(s => s.en)).toContain('I was at my favorite park.')
 })
 ```
 

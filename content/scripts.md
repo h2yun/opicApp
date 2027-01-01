@@ -1,14 +1,14 @@
 # 오픽 질문별 대본
 
-대본 62개, 핵심 이야기 6개입니다. 자유롭게 고쳐 주세요.
+대본 62개, 핵심 이야기 7개입니다. 자유롭게 고쳐 주세요.
 
 - **굵은 문장**만 외웁니다. 여러 질문에 글자까지 똑같이 나옵니다.
 - 나머지는 뼈대만 보고 말합니다. 통째로 외우면 외운 티가 납니다.
 - ★는 준비 우선순위입니다. 수험생 자료의 질문 유형을 참고해 정했으며, 공식 출제 통계가 아닙니다.
 - 질문은 연습용으로 쓴 문장이라 실제 시험 문장과 다를 수 있습니다.
-- 검정치마 공연, 강릉, 오사카, 집, 친구 등 개인 경험은 모두 지어낸 것입니다. 실제 경험이 있으면 바꿔 주세요.
+- 세부 내용(날짜, 친구, 대화, 집 모습 등)은 지어낸 것입니다. 실제와 다르면 바꿔 주세요.
 
-# 핵심 이야기 6개
+# 핵심 이야기 7개
 
 ## 이야기 1. 검정치마 공연
 
@@ -20,54 +20,66 @@
 
 **쓰는 곳:** 음악감상하기 경험
 
-## 이야기 2. 소나기와 카페
+## 이야기 2. 공원에서 만난 버스킹
 
-**키워드:** 맑음, 소나기, 카페로 대피, 수건과 노래
+**키워드:** 공원, 익숙한 노래, 끝까지 들음, 웃으며 집으로
+
+- I was in the park near my place when I suddenly heard a familiar song.
+- It was a street singer playing Antifreeze, my favorite song by The Black Skirts.
+- I was only going to stop for a second, but I ended up staying until the very last song.
+- I went home with the biggest smile on my face.
+
+**쓰는 곳:** 공원가기 경험, 걷기 경험, 조깅 경험
+
+## 이야기 3. 소나기와 카페
+
+**키워드:** 맑음, 소나기, 카페로 대피, 수건과 공짜 라떼
 
 - It was sunny when I left home, but out of nowhere, it started pouring.
 - I didn't have an umbrella, so I ran into the nearest cafe, completely soaked.
-- The owner handed me a towel, and guess what was playing? Antifreeze by The Black Skirts!
-- So I just sat by the window with a hot latte and waited for the rain to stop.
+- The owner handed me a towel and a hot latte, and told me it was on the house.
+- So I just sat by the window, listened to music, and waited for the rain to stop.
 
-**쓰는 곳:** 카페가기 경험, 공원가기 경험, 걷기 경험, 날씨·계절 경험
+**쓰는 곳:** 카페가기 경험, 날씨·계절 경험
 
-## 이야기 3. 운동하다 무리한 날
+## 이야기 4. 스쿼트하다 손목 다친 날
 
-**키워드:** 몇 달 만에 운동, 무리, 근육통, 준비운동
+**키워드:** 스쿼트, 무거운 바벨, 떨어뜨림, 손목, 자세 먼저
 
-- I hadn't worked out in months, but I pushed myself way too hard.
-- The next morning, my legs were so sore that I could barely get out of bed.
-- Since then, I've always warmed up first and taken it slow.
+- I was doing squats at the gym, and I put way too much weight on the bar.
+- I lost my balance, dropped the barbell, and hurt my wrist.
+- The next day, it was so swollen that I couldn't even hold a cup of coffee.
+- Since then, I've always checked my form first and added weight slowly.
 
-**쓰는 곳:** 헬스 경험, 조깅 경험, 건강 경험, 롤플레이: 공연 티켓 13 관련 경험
+**쓰는 곳:** 헬스 경험, 건강 경험, 롤플레이: 공연 티켓 13 관련 경험
 
-## 이야기 4. 강릉 바다 캠핑
+## 이야기 5. 제주 바다 캠핑
 
-**키워드:** 강릉, 밤바람, 텐트, 차에서 잠, 일출
+**키워드:** 제주, 밤바람, 텐트, 차에서 잠, 일출
 
-- Last summer, I went camping on the beach in Gangneung with two of my friends.
+- Last summer, I went camping on the beach in Jeju with two of my friends.
 - In the middle of the night, the wind got so strong that our tent almost blew away.
 - We were holding on to it, screaming and laughing at the same time.
 - In the end, we gave up, slept in the car, and woke up to the most beautiful sunrise.
 
 **쓰는 곳:** 국내여행 경험, 캠핑하기 경험, 해변가기 경험
 
-## 이야기 5. 오사카에서 길 잃은 날
+## 이야기 6. 마카오 카지노와 길 잃은 밤
 
-**키워드:** 휴대폰 꺼짐, 길 잃음, 할아버지, 영수증 지도
+**키워드:** 카지노, 조금 땀, 휴대폰 꺼짐, 경비원, 영수증 지도
 
-- It was my first time in Osaka, and my phone died while I was looking for my hotel.
-- I had no map, no translator, and no idea where I was.
-- Luckily, an old man at a convenience store drew me a map on the back of a receipt.
+- On my first night in Macau, I went to a casino just for fun, and I actually won a little money.
+- But when I came out, my phone was dead, and I had no idea how to get back to my hotel.
+- Luckily, a security guard drew me a map on the back of a receipt.
 - Thanks to him, I found the hotel, and I still keep that receipt in my wallet.
 
 **쓰는 곳:** 해외여행 경험, 휴대폰·인터넷 경험, 교통 경험
 
-## 이야기 6. 치킨 태운 영화의 날
+## 이야기 7. 해리포터 보다 치킨 태운 날
 
-**키워드:** 집에서 영화, 오븐 치킨, 연기, 배달
+**키워드:** 해리포터 정주행, 오븐 치킨, 연기, 배달
 
-- I was going to spend the whole day watching movies at home.
+- I decided to stay home all day and have a Harry Potter marathon.
 - I put some chicken in the oven, got completely lost in the movie, and forgot all about it.
 - Suddenly, the kitchen was full of smoke, and the fire alarm went off.
 - I ended up ordering delivery and finishing the movie with all the windows open.
@@ -116,33 +128,33 @@ Oh, I have the perfect story for this. **A couple of years ago, I finally got to
 
 **질문:** You indicated that you like watching movies. What kinds of movies do you like, and why?
 
-**뼈대:** 잔잔한 영화 / 음악 좋은 영화 / 현실적인 인물
+**뼈대:** 판타지 / 해리포터 / 세계관 / 음악
 
-I'm a big fan of quiet, realistic movies. You know, the kind where nothing huge happens, but you can't stop thinking about it afterward. I like them because the characters feel like real people with real problems. Another thing I care about is the soundtrack. If a movie has good music, I'm already halfway in love with it. I think that's because I'm such a music person. Don't get me wrong, I enjoy a good action movie with friends, but when I'm by myself, I always go for something calm and a little emotional.
+I'm a big fan of fantasy movies, and my all-time favorite is Harry Potter. I've seen the whole series so many times that I can almost say the lines along with the actors. What I love the most is the world itself. The castle, the magic, the moving pictures on the walls, it all feels so real. I also love how the story grows up with the characters. The first movie is warm and fun, but the later ones get pretty dark. And the music! The second I hear that main theme, I'm a kid again. I like other kinds of movies too, but nothing beats Harry Potter.
 
 ### Q2. 습관 ★★★
 
 **질문:** Describe your typical routine when you watch a movie. What do you do before and after?
 
-**뼈대:** 리뷰 확인 / 간식과 조명 / 본 뒤 음악 검색과 대화
+**뼈대:** 간식과 조명 / 겨울엔 해리포터 / 본 뒤 음악과 친구
 
-These days, I mostly watch movies at home. Before I start, I spend way too much time choosing one. Seriously, sometimes it takes longer than dinner. Once I pick something, I get some snacks, turn off the lights, and put my phone on silent. I hate being interrupted. After the movie, the first thing I do is look up the soundtrack and add my favorite songs to my playlist. Then I read a few reviews to see if other people felt the same way. If it was really good, I text my friends and tell them they have to watch it.
+These days, I mostly watch movies at home. Before I start, I spend way too much time choosing one. Seriously, sometimes it takes longer than dinner. And when I can't decide, I just put on Harry Potter again, especially in winter. Then I get some snacks, turn off the lights, and put my phone on silent. I hate being interrupted. After the movie, I look up the soundtrack and add my favorite songs to my playlist. If it was something new and really good, I text my friends and tell them they have to watch it.
 
 ### Q3. 경험 ★★★
 
 **질문:** Tell me about a memorable experience you had while watching a movie.
 
-**뼈대:** 집에서 영화 / 치킨 잊음 / 연기 / 지금은 타이머
+**뼈대:** 해리포터 정주행 / 치킨 잊음 / 연기 / 지금은 알람 두 개
 
-Okay, this is a little embarrassing. **I was going to spend the whole day watching movies at home.** I had everything ready: snacks, a blanket, and a whole list of movies. **I put some chicken in the oven, got completely lost in the movie, and forgot all about it.** **Suddenly, the kitchen was full of smoke, and the fire alarm went off.** I panicked and started waving a towel around like crazy. **I ended up ordering delivery and finishing the movie with all the windows open.** The funny thing is, I can't remember the ending, but I'll never forget that smell. These days, whenever I cook during a movie, I set at least two alarms. Lesson learned, right?
+Okay, this is a little embarrassing. It was a cold winter day, and I had nothing to do. **I decided to stay home all day and have a Harry Potter marathon.** I had everything ready: snacks, a blanket, and all eight movies. **I put some chicken in the oven, got completely lost in the movie, and forgot all about it.** **Suddenly, the kitchen was full of smoke, and the fire alarm went off.** I panicked and started waving a towel around like crazy. I really could have used a magic wand! **I ended up ordering delivery and finishing the movie with all the windows open.** The funny thing is, I already knew exactly how it ended, and I still couldn't look away. These days, whenever I cook during a movie, I set at least two alarms. Lesson learned, right?
 
 ### Q4. 비교 ★★
 
 **질문:** How has the way people watch movies changed compared to the past?
 
-**뼈대:** 예전 극장 / 지금 스트리밍 / 장단점
+**뼈대:** 예전 극장에서 해리포터 / 지금 스트리밍 / 장단점
 
-It's changed a lot. When I was a kid, going to the movies was a big event. My family used to pick a date, buy tickets, and share a huge bucket of popcorn. Now, people just open an app and watch whatever they want on the couch. It's definitely cheaper and more convenient. On the other hand, I think we've lost something. At home, I pause the movie, check my phone, and get distracted. In a theater, you laugh and cry with a room full of strangers. So I watch most movies at home, but I still save the big ones for the theater.
+It's changed a lot. When I was a kid, going to the movies was a big event. I remember waiting for each new Harry Potter movie and going to see it with popcorn in my hands. Now, people just open an app and watch whatever they want on the couch. It's definitely cheaper and more convenient. On the other hand, I think we've lost something. At home, I pause the movie, check my phone, and get distracted. In a theater, you laugh and cry with a room full of strangers. So I watch most movies at home, but I still save the big ones for the theater.
 
 ## 집에서 보내는 휴가
 
@@ -166,9 +178,9 @@ My last vacation was about four days long. On the first day, I did absolutely no
 
 **질문:** Tell me about something unexpected that happened during a vacation at home.
 
-**뼈대:** 휴가 첫날 / 치킨 / 연기 / 계획대로 안 돼도 재밌음
+**뼈대:** 휴가 첫날 / 해리포터 / 치킨 / 계획대로 안 돼도 재밌음
 
-You'd think nothing ever happens at home, but let me tell you about my last day off. **I was going to spend the whole day watching movies at home.** No plans, no people, just me and my couch. **I put some chicken in the oven, got completely lost in the movie, and forgot all about it.** **Suddenly, the kitchen was full of smoke, and the fire alarm went off.** My neighbor even knocked on my door to check if I was okay. I was so embarrassed! **I ended up ordering delivery and finishing the movie with all the windows open.** Looking back, it was actually a pretty fun day. If everything had gone as planned, I probably wouldn't even remember it.
+You'd think nothing ever happens at home, but let me tell you about my last vacation. It was the very first day. **I decided to stay home all day and have a Harry Potter marathon.** No plans, no people, just me and my couch. **I put some chicken in the oven, got completely lost in the movie, and forgot all about it.** **Suddenly, the kitchen was full of smoke, and the fire alarm went off.** My neighbor even knocked on my door to check if I was okay. I was so embarrassed! **I ended up ordering delivery and finishing the movie with all the windows open.** Looking back, it was actually a pretty fun day. If everything had gone as planned, I probably wouldn't even remember it.
 
 ## 헬스
 
@@ -176,25 +188,25 @@ You'd think nothing ever happens at home, but let me tell you about my last day 
 
 **질문:** You indicated that you go to the gym. What does your gym look like? What can you do there?
 
-**뼈대:** 집 근처 / 구역 / 분위기
+**뼈대:** 집 근처 / 러닝머신 / 스쿼트 랙 / 분위기
 
-My gym is about five minutes from my place, which is the main reason I chose it. If it were any farther, I'd never go. When you walk in, the first thing you notice is the music. It's always super loud. On the left, there's a row of treadmills facing the window, and on the right, you've got all the weights and machines. There's also a small area in the back for stretching, and that's my favorite spot. It's not the newest gym in the world, but it's clean, and the staff are really friendly.
+My gym is about five minutes from my place, which is the main reason I chose it. If it were any farther, I'd never go. When you walk in, the first thing you notice is the music. It's always super loud. On the left, there's a row of treadmills facing the window, and on the right, you've got all the machines. The free weights and squat racks are in the back, and that's where I spend most of my time. It's not the newest gym in the world, but it's clean, and the staff are really friendly.
 
 ### Q2. 습관 ★★★
 
 **질문:** What do you usually do when you go to the gym? Describe your routine from start to finish.
 
-**뼈대:** 준비운동 / 근력 / 러닝머신 / 샤워
+**뼈대:** 3분할 / 가슴, 등, 하체 / 준비운동 / 마무리 러닝머신
 
-I try to go three times a week, usually in the evening. First, I get changed and stretch for about ten minutes. I used to skip that part, but I learned my lesson the hard way. Then I do some weights, mostly legs and back. After that, I jump on the treadmill for about twenty minutes. That's the boring part, so I need my playlist. I actually time my run by songs, so it's like, okay, just two more songs. When I'm done, I take a shower and walk home. Honestly, that walk home is the best feeling ever.
+I go to the gym three times a week, and I follow a three-day split. That means I train different muscles each day. On day one, I do chest, shoulders, and triceps. On day two, it's back and biceps. And day three is leg day, which I love and hate at the same time. I always start with ten minutes of stretching. Then I do four or five exercises, and I finish with a short run on the treadmill. The good thing about a split is that each muscle gets enough time to rest. It also keeps things interesting, because I never do the same workout two days in a row.
 
 ### Q3. 경험 ★★★
 
 **질문:** Tell me about a memorable experience you had at the gym.
 
-**뼈대:** 새해 결심 / 무리 / 근육통 / 준비운동
+**뼈대:** 하체 날 / 무게 욕심 / 바벨 떨어뜨림 / 손목 / 자세 먼저
 
-That would be my first day back at the gym last year. **I hadn't worked out in months, but I pushed myself way too hard.** There was this really fit guy next to me, and I guess I wanted to look strong. So I picked up weights that were way too heavy. Big mistake! **The next morning, my legs were so sore that I could barely get out of bed.** Going down the stairs was a nightmare. I had to hold on to the wall the whole way. I couldn't exercise for a whole week after that, so I actually went backward. **Since then, I've always warmed up first and taken it slow.** It's not a competition, you know? I just try to do a little better than last week.
+Oh, I'll never forget this one. It was leg day, the last day of my three-day split. **I was doing squats at the gym, and I put way too much weight on the bar.** There was this really fit guy next to me, and I guess I wanted to look strong. Big mistake! **I lost my balance, dropped the barbell, and hurt my wrist.** It made such a loud noise that the whole gym went quiet and looked at me. I don't know what hurt more, my wrist or my pride. **The next day, it was so swollen that I couldn't even hold a cup of coffee.** I had to take a whole month off. **Since then, I've always checked my form first and added weight slowly.** It's not a competition, you know? I just try to do a little better than last week.
 
 ## 카페가기
 
@@ -218,9 +230,9 @@ I usually go on weekend afternoons, and most of the time, I go alone. I order th
 
 **질문:** Tell me about a memorable experience you had at a cafe.
 
-**뼈대:** 산책 중 소나기 / 카페 / 수건 / 단골
+**뼈대:** 산책 중 소나기 / 카페 / 공짜 라떼 / 단골
 
-Oh, I remember this one really well. I was taking a walk one afternoon. **It was sunny when I left home, but out of nowhere, it started pouring.** **I didn't have an umbrella, so I ran into the nearest cafe, completely soaked.** **The owner handed me a towel, and guess what was playing? Antifreeze by The Black Skirts!** I told the owner I was a huge fan, and it turned out that he was, too. We ended up talking about music for almost an hour. **So I just sat by the window with a hot latte and waited for the rain to stop.** I'd walked past that place so many times without ever going in. Now it's my favorite cafe, and I've been going there every week since. It's funny how a bad day can turn into a good one.
+Oh, I remember this one really well. I was taking a walk one afternoon. **It was sunny when I left home, but out of nowhere, it started pouring.** **I didn't have an umbrella, so I ran into the nearest cafe, completely soaked.** **The owner handed me a towel and a hot latte, and told me it was on the house.** I was so touched because I'd never even been there before. **So I just sat by the window, listened to music, and waited for the rain to stop.** The owner and I started talking, and it turned out that we both loved indie music. We ended up chatting for almost an hour. I'd walked past that place so many times without ever going in. Now it's my favorite cafe, and I've been going there every week since. It's funny how a bad day can turn into a good one.
 
 ### Q4. 비교 ★★
 
@@ -244,25 +256,25 @@ There's a park about ten minutes from my place, and I absolutely love it. The fi
 
 **질문:** What do you usually do when you go to a park? Who do you go with?
 
-**뼈대:** 주말 아침 / 커피 들고 산책 / 벤치 음악 / 친구
+**뼈대:** 주말 아침 / 조깅 두 바퀴 / 벤치 음악 / 친구와 소풍
 
-I usually go on weekend mornings, when it's still quiet. I pick up a coffee on the way and walk around the lake once or twice. That takes about forty minutes. Then I find an empty bench, put on some music, and just watch people and their dogs. I know all the dogs by now, but none of the owners! Most of the time, I go by myself because that's my time to clear my head. But when the weather is really nice, I call a friend, and we get some food and have a little picnic.
+I usually go on weekend mornings, when it's still quiet. First, I stretch a little and jog around the lake once or twice. Then I slow down and walk one more lap to cool off. After that, I grab a coffee, find an empty bench, put on some music, and just watch people and their dogs. I know all the dogs by now, but none of the owners! Most of the time, I go by myself because that's my time to clear my head. But when the weather is really nice, I call a friend, and we have a little picnic.
 
 ### Q3. 최근 ★★★
 
 **질문:** Tell me about the last time you went to a park. What did you do there?
 
-**뼈대:** 지난 주말 / 산책 / 길거리 공연 / 저녁
+**뼈대:** 지난 주말 / 친구와 조깅 / 강아지 / 국수
 
-The last time I went was just last weekend. I'd been stuck inside all week, so I really needed some fresh air. I met a friend around four, and we walked around the lake, catching up on everything. On the way back, we heard someone playing the guitar, so we stopped to listen. He was a student, and he was really good. We stayed for about five songs and gave him some money. After that, we were starving, so we went for noodles nearby. It was nothing special, really, but it was exactly what I needed.
+The last time I went was just last weekend. I'd been stuck inside all week, so I really needed some fresh air. I met a friend around four, and we jogged around the lake together. Well, we jogged for one lap and walked for the rest. On the way, a little dog ran up to us and wouldn't leave us alone, so we played with him for a while. After that, we were starving, so we went for noodles nearby. We probably ate more calories than we'd burned. It was nothing special, really, but it was exactly what I needed.
 
 ### Q4. 경험 ★★★
 
 **질문:** Tell me about a memorable experience you had at a park.
 
-**뼈대:** 맑은 날 / 소나기 / 카페 / 우산 습관
+**뼈대:** 조깅하러 감 / 버스킹 / 끝까지 들음 / 지금도 기대
 
-I have to tell you about the day I got caught in the rain. I was sitting on my favorite bench, enjoying my music. **It was sunny when I left home, but out of nowhere, it started pouring.** Everybody was running in different directions, and kids were screaming and laughing. **I didn't have an umbrella, so I ran into the nearest cafe, completely soaked.** **The owner handed me a towel, and guess what was playing? Antifreeze by The Black Skirts!** I had just been listening to that exact song in the park! What are the chances? **So I just sat by the window with a hot latte and waited for the rain to stop.** After that, the park was empty, and the air smelled amazing. So I went back and finished my walk. Now I always carry a small umbrella, but honestly, I'm glad I didn't have one that day.
+I have to tell you about something that happened last fall. It was a cool evening, and I'd gone out for a quick jog. **I was in the park near my place when I suddenly heard a familiar song.** I took out my earphones because I thought it was coming from my phone. But it wasn't! **It was a street singer playing Antifreeze, my favorite song by The Black Skirts.** What are the chances? **I was only going to stop for a second, but I ended up staying until the very last song.** There were maybe twenty people there, and by the end, we were all singing along. I didn't get much exercise that day, but who cares? **I went home with the biggest smile on my face.** I've been to big concerts before, but that little show in the park felt just as special. Every time I pass that spot now, I slow down a little, just in case.
 
 ## 걷기
 
@@ -286,9 +298,9 @@ I walk almost every day, usually for about thirty minutes after dinner. I don't 
 
 **질문:** Tell me about a memorable experience you had while walking.
 
-**뼈대:** 저녁 산책 / 소나기 / 새 카페 발견
+**뼈대:** 힘든 하루 / 산책 / 버스킹 / 기분 전환
 
-Well, one day, I decided to take a different route, just for fun. **It was sunny when I left home, but out of nowhere, it started pouring.** **I didn't have an umbrella, so I ran into the nearest cafe, completely soaked.** **The owner handed me a towel, and guess what was playing? Antifreeze by The Black Skirts!** I couldn't believe it. That's my favorite song by my favorite artist. **So I just sat by the window with a hot latte and waited for the rain to stop.** If I had taken my usual route, I never would have found that place. So these days, I try a new street every now and then. Most of the time, nothing happens, but you never know. That's what I love about walking. You notice things you'd miss in a car.
+Well, one day, I'd had a really terrible day, so I went for a walk to calm down. **I was in the park near my place when I suddenly heard a familiar song.** At first, I thought I was imagining it. **It was a street singer playing Antifreeze, my favorite song by The Black Skirts.** **I was only going to stop for a second, but I ended up staying until the very last song.** It was like the song was just for me. I even bought a coffee for the singer to say thank you. **I went home with the biggest smile on my face.** If I had stayed home and felt sorry for myself, I would've missed the whole thing. So now, whenever I'm having a bad day, I put on my shoes and go for a walk. Most of the time, nothing happens, but you never know.
 
 ## 조깅
 
@@ -312,9 +324,9 @@ I go jogging about twice a week. Before I start, I stretch for at least ten minu
 
 **질문:** Tell me about a memorable experience you had while jogging.
 
-**뼈대:** 친구와 5km / 무리 / 근육통 / 천천히
+**뼈대:** 5km 목표 / 버스킹에 멈춤 / 기록 실패 / 그래도 최고
 
-Oh, that reminds me of the time I tried to keep up with a friend of mine who runs marathons. He told me it would be an easy five kilometers. Easy for him, maybe! **I hadn't worked out in months, but I pushed myself way too hard.** I didn't want to look weak, so I just kept smiling and running. **The next morning, my legs were so sore that I could barely get out of bed.** My friend called to ask if I wanted to go again, and I almost hung up on him. **Since then, I've always warmed up first and taken it slow.** The good news is that I can actually run five kilometers now. It took me a few months, but I did it at my own speed.
+This one always makes me laugh. I was training for my first five-kilometer race, and I was determined to beat my best time that day. Everything was going perfectly. **I was in the park near my place when I suddenly heard a familiar song.** **It was a street singer playing Antifreeze, my favorite song by The Black Skirts.** I looked at my watch, and then I looked at the singer. The watch lost. **I was only going to stop for a second, but I ended up staying until the very last song.** It was my slowest run ever: five kilometers in an hour and a half! But honestly, I didn't care. **I went home with the biggest smile on my face.** I did finish that race a month later, and guess what I was listening to when I crossed the finish line? That exact song.
 
 ## 국내여행
 
@@ -322,25 +334,25 @@ Oh, that reminds me of the time I tried to keep up with a friend of mine who run
 
 **질문:** You indicated that you enjoy traveling in your country. Where do you like to go, and why?
 
-**뼈대:** 강릉 / 바다와 커피 / 기차 2시간
+**뼈대:** 제주 / 비행기 1시간 / 바다와 한라산 / 카페
 
-My favorite place to visit in Korea is Gangneung. It's a city on the east coast, and it only takes about two hours from Seoul by train. The water there is really clear and blue, and you can walk along the beach for hours. What makes it perfect for me is that it's also famous for coffee. There's a whole street of cafes facing the ocean. So I can get good coffee and a great view at the same time. I've been there so many times, but I never get tired of it.
+My favorite place to visit in Korea is Jeju. It's an island in the south, and it only takes about an hour from Seoul by plane. The first thing you notice is the color of the water. It's so clear and blue that it doesn't even look real. There's a huge mountain right in the middle of the island, and there are black volcanic rocks all along the coast. What makes it perfect for me is the cafes. So many of them face the ocean, so I can get good coffee and a great view at the same time. I've been there several times, but I never get tired of it.
 
 ### Q2. 습관 ★★
 
 **질문:** What do you usually do to prepare for a trip? What do you pack?
 
-**뼈대:** 숙소와 기차 / 날씨 / 짐 적게 / 플레이리스트
+**뼈대:** 비행기와 렌터카 / 날씨 / 짐 적게 / 플레이리스트
 
-I'm not a big planner, to be honest. I book the train and a place to stay, and then I figure out the rest when I get there. The one thing I always check is the weather, because I've had some bad experiences with that. As for packing, I keep it light: a few clothes, a charger, a power bank, and a small umbrella. Oh, and I always make a new playlist before I leave. Later, when I hear those songs again, they take me right back to that trip.
+I'm not a big planner, to be honest. If I'm going to Jeju, I book a flight, a rental car, and a place to stay, and then I figure out the rest when I get there. The one thing I always check is the weather, especially the wind, because I've had some bad experiences with that. As for packing, I keep it light: a few clothes, a charger, a power bank, and a small umbrella. Oh, and I always make a new playlist for the drive. Later, when I hear those songs again, they take me right back to that trip.
 
 ### Q3. 경험 ★★★
 
 **질문:** Tell me about a memorable trip you took in your country.
 
-**뼈대:** 강릉 / 바람 / 텐트 / 일출
+**뼈대:** 제주 / 바람 / 텐트 / 일출
 
-That has to be my trip to Gangneung. **Last summer, I went camping on the beach in Gangneung with two of my friends.** During the day, everything was perfect. We swam, grilled some meat, and played music by the fire. **In the middle of the night, the wind got so strong that our tent almost blew away.** **We were holding on to it, screaming and laughing at the same time.** **In the end, we gave up, slept in the car, and woke up to the most beautiful sunrise.** None of us said anything for a while. We just sat there, wrapped in blankets, watching the sun come up. We'd planned that trip for weeks, but the best part was something we hadn't planned at all. We still talk about it every time we meet.
+That has to be my trip to Jeju. **Last summer, I went camping on the beach in Jeju with two of my friends.** During the day, everything was perfect. We drove along the coast, swam, and grilled some black pork for dinner. **In the middle of the night, the wind got so strong that our tent almost blew away.** They say Jeju is famous for its wind, and now I know why. **We were holding on to it, screaming and laughing at the same time.** **In the end, we gave up, slept in the car, and woke up to the most beautiful sunrise.** None of us said anything for a while. We just sat there, wrapped in blankets, watching the sun come up. We'd planned that trip for weeks, but the best part was something we hadn't planned at all. We still talk about it every time we meet.
 
 ## 해외여행
 
@@ -348,9 +360,9 @@ That has to be my trip to Gangneung. **Last summer, I went camping on the beach 
 
 **질문:** You indicated that you travel abroad. Describe a country or city you have visited.
 
-**뼈대:** 오사카 / 가까움 / 음식 / 골목
+**뼈대:** 마카오 / 유럽풍 거리 / 카지노 야경 / 에그타르트
 
-I'd love to talk about Osaka, in Japan. It's less than two hours from Korea by plane, so it's really easy to get to. The downtown area is so lively. There are bright signs everywhere, and you can smell food on every corner. But just a few blocks away, you'll find quiet little streets with old houses and tiny restaurants. I love that contrast. The people were warm, too. They went out of their way to help me, even though I hardly spoke any Japanese. And the food? Don't even get me started. I ate five meals a day.
+I'd love to talk about Macau. It's a small city near Hong Kong, and it takes a little less than four hours from Korea by plane. What surprised me was that it feels like two different cities. In the old part, you see colorful European buildings and narrow stone streets because it used to be run by Portugal. Then you cross a bridge, and suddenly, there are huge hotels and casinos with lights everywhere. At night, it's just unreal. And the food? Don't even get me started. I had egg tarts every single day, and I'd fly back just for those.
 
 ### Q2. 습관 ★★
 
@@ -364,9 +376,9 @@ When I go abroad, I don't rush around to see all the famous places. I pick one o
 
 **질문:** Tell me about an unforgettable experience you had while traveling abroad.
 
-**뼈대:** 휴대폰 꺼짐 / 길 잃음 / 할아버지 / 보조배터리
+**뼈대:** 카지노 / 휴대폰 꺼짐 / 경비원 / 보조배터리
 
-I'll never forget what happened on my first night in Osaka. **It was my first time in Osaka, and my phone died while I was looking for my hotel.** It was almost eleven, and the streets were getting empty. **I had no map, no translator, and no idea where I was.** I was this close to crying, seriously. **Luckily, an old man at a convenience store drew me a map on the back of a receipt.** We couldn't understand each other at all, but he kept smiling and pointing. **Thanks to him, I found the hotel, and I still keep that receipt in my wallet.** If that had happened at home, I would've been annoyed. But over there, it became my favorite memory. Now I never travel without a power bank, and when I see lost tourists in Korea, I always try to help.
+I'll never forget what happened in Macau. **On my first night in Macau, I went to a casino just for fun, and I actually won a little money.** I'd never been to a casino before, so I was shaking the whole time. I felt like a movie star for about ten minutes. **But when I came out, my phone was dead, and I had no idea how to get back to my hotel.** It was almost midnight, and every building looked the same to me. **Luckily, a security guard drew me a map on the back of a receipt.** We could hardly understand each other, but he kept smiling and pointing. **Thanks to him, I found the hotel, and I still keep that receipt in my wallet.** I spent all the money I'd won on egg tarts the next morning. So I didn't come home rich, but I came home with a great story. Now I never travel without a power bank.
 
 ## 캠핑하기
 
@@ -374,9 +386,9 @@ I'll never forget what happened on my first night in Osaka. **It was my first ti
 
 **질문:** You indicated that you like camping. Where do you like to go camping? Describe the place.
 
-**뼈대:** 바닷가 캠핑장 / 소나무 / 별
+**뼈대:** 제주 바닷가 캠핑장 / 파도 소리 / 별
 
-I like camping near the ocean, especially on the east coast. There's a campsite in Gangneung that I really like. It's right behind the beach, and there are tall pine trees that give you plenty of shade. You can hear the waves from inside your tent, which is the best sound to fall asleep to. It has the basics, too, like clean bathrooms and showers, so it's good for beginners like me. At night, it gets really dark, and you can see so many stars. You just can't get that in the city.
+I like camping near the ocean, especially in Jeju. There's a campsite there that I really like, and it's right next to the beach. It's just a big, open field of grass, so you can see the water from your tent. You can hear the waves all night, which is the best sound to fall asleep to. It has the basics, too, like bathrooms and showers, so it's good for beginners like me. The only problem is the wind, and trust me, it's no joke. But at night, it gets really dark, and you can see so many stars. You just can't get that in the city.
 
 ### Q2. 습관 ★★★
 
@@ -390,9 +402,9 @@ The first thing we do is set up the tent, and that usually leads to a small argu
 
 **질문:** Tell me about a memorable experience you had while camping.
 
-**뼈대:** 바람 / 텐트 / 차 / 여분 팩
+**뼈대:** 첫 캠핑 / 바람 / 텐트 / 차 / 다음 계획
 
-Oh, I've got a good one. **Last summer, I went camping on the beach in Gangneung with two of my friends.** It was our first time camping, so we had no idea what we were doing. We didn't even secure the tent properly. **In the middle of the night, the wind got so strong that our tent almost blew away.** **We were holding on to it, screaming and laughing at the same time.** One of my friends actually ran after a flying chair in his underwear! **In the end, we gave up, slept in the car, and woke up to the most beautiful sunrise.** We were exhausted, but we couldn't stop laughing. After that, I bought better gear and learned how to set up a tent the right way. We've already planned our next trip, and this time, I'm in charge of the tent.
+Oh, I've got a good one. **Last summer, I went camping on the beach in Jeju with two of my friends.** It was our first time camping, so we had no idea what we were doing. We didn't even secure the tent properly, and Jeju is the windiest place in Korea! **In the middle of the night, the wind got so strong that our tent almost blew away.** **We were holding on to it, screaming and laughing at the same time.** One of my friends actually ran after a flying chair in his underwear! **In the end, we gave up, slept in the car, and woke up to the most beautiful sunrise.** We were exhausted, but we couldn't stop laughing. After that, I bought better gear and learned how to set up a tent the right way. We've already planned our next trip, and this time, I'm in charge of the tent.
 
 ## 해변가기
 
@@ -400,9 +412,9 @@ Oh, I've got a good one. **Last summer, I went camping on the beach in Gangneung
 
 **질문:** You indicated that you go to the beach. Describe your favorite beach. What does it look like?
 
-**뼈대:** 강릉 / 맑은 물 / 소나무 / 카페 거리
+**뼈대:** 제주 / 에메랄드빛 물 / 검은 바위 / 카페
 
-My favorite beach is in Gangneung, on the east coast of Korea. The sand is soft and almost white, and the water is so clear that you can see your feet. Right behind the beach, there's a long line of pine trees, so you get the smell of the ocean and the forest together. And across the street, there are plenty of cafes with big windows. In summer, it's packed, but I actually prefer it in winter. It's cold and windy, but you have the whole place to yourself. It's so peaceful.
+My favorite beach is in Jeju, an island in the south of Korea. The sand is soft and almost white, and the water is light green near the shore and deep blue farther out. There are black volcanic rocks on both sides, so the colors look amazing together. When the tide is low, you can walk really far out, and the water only comes up to your knees. Across the street, there are small cafes with big windows. In summer, it's packed, but I actually prefer it in fall. It's a little windy, but you almost have the whole place to yourself. It's so peaceful.
 
 ### Q2. 습관 ★★★
 
@@ -416,9 +428,9 @@ You might be surprised, but I don't swim that much. The first thing I do is take
 
 **질문:** Tell me about a memorable experience you had at the beach.
 
-**뼈대:** 해변 캠핑 / 바람 / 일출
+**뼈대:** 제주 해변 캠핑 / 바람 / 일출
 
-The most memorable one has to be from last year. **Last summer, I went camping on the beach in Gangneung with two of my friends.** The sea was so calm that afternoon, so we thought it would be a quiet night. We couldn't have been more wrong. **In the middle of the night, the wind got so strong that our tent almost blew away.** **We were holding on to it, screaming and laughing at the same time.** **In the end, we gave up, slept in the car, and woke up to the most beautiful sunrise.** The sky was pink and orange, and the sea was completely calm again, as if nothing had happened. I took a picture, and it's still the wallpaper on my phone. I've seen a lot of sunrises, but nothing compares to that one.
+The most memorable one has to be from my Jeju trip. **Last summer, I went camping on the beach in Jeju with two of my friends.** The sea was so calm that afternoon, so we thought it would be a quiet night. We couldn't have been more wrong. **In the middle of the night, the wind got so strong that our tent almost blew away.** **We were holding on to it, screaming and laughing at the same time.** **In the end, we gave up, slept in the car, and woke up to the most beautiful sunrise.** The sky was pink and orange, and the sea was completely calm again, as if nothing had happened. I took a picture, and it's still the wallpaper on my phone. I've seen a lot of sunrises, but nothing compares to that one.
 
 # 돌발주제 8개
 
@@ -428,17 +440,17 @@ The most memorable one has to be from last year. **Last summer, I went camping o
 
 **질문:** Describe your home. What does it look like? What is your favorite room?
 
-**뼈대:** 작은 집 / 거실 / 창가 / 스피커
+**뼈대:** 작은 집 / 거실 / 스피커 / 포스터
 
-I live in a small apartment, but I really like it. When you come in, the kitchen is on your right, and the living room is straight ahead. My favorite spot is the living room because it gets a lot of sunlight. I've got a comfortable couch, a small table, and a pretty good speaker. That speaker is probably the most expensive thing I own. I've also put up a few posters, including one of The Black Skirts. It's not big or fancy, but everything in it is something I love, so it really feels like me.
+I live in a small apartment, but I really like it. When you come in, the kitchen is on your right, and the living room is straight ahead. My favorite spot is the living room because it gets a lot of sunlight. I've got a comfortable couch, a big TV, and a pretty good speaker. That speaker is probably the most expensive thing I own. I've also put up two posters: one of The Black Skirts and one of Harry Potter. They don't match at all, but that's me in a nutshell. It's not big or fancy, but everything in it is something I love.
 
 ### Q2. 경험 ★★
 
 **질문:** Tell me about a problem you had at home and how you solved it.
 
-**뼈대:** 오븐 / 연기 / 창문 / 타이머
+**뼈대:** 해리포터 / 오븐 / 연기 / 타이머
 
-The worst one was definitely the chicken incident. It was a lazy Sunday. **I was going to spend the whole day watching movies at home.** **I put some chicken in the oven, got completely lost in the movie, and forgot all about it.** **Suddenly, the kitchen was full of smoke, and the fire alarm went off.** I turned off the oven, opened every window, and waved a towel under the alarm until it stopped. Then I called the building manager to explain that there was no fire. **I ended up ordering delivery and finishing the movie with all the windows open.** It took three days to get rid of the smell. Since then, I've never left the kitchen without setting a timer first.
+The worst one was definitely the chicken incident. It was a lazy Sunday. **I decided to stay home all day and have a Harry Potter marathon.** **I put some chicken in the oven, got completely lost in the movie, and forgot all about it.** **Suddenly, the kitchen was full of smoke, and the fire alarm went off.** I turned off the oven, opened every window, and waved a towel under the alarm until it stopped. Then I called the building manager to explain that there was no fire. **I ended up ordering delivery and finishing the movie with all the windows open.** It took three days to get rid of the smell. Since then, I've never left the kitchen without setting a timer first.
 
 ## 음식점
 
@@ -472,9 +484,9 @@ I use my phone for pretty much everything. It wakes me up in the morning, and it
 
 **질문:** Tell me about a time you had a problem with your phone.
 
-**뼈대:** 오사카 / 꺼짐 / 지도 / 보조배터리
+**뼈대:** 마카오 / 사진 많이 찍음 / 꺼짐 / 보조배터리
 
-The worst timing ever was on a trip to Japan. **It was my first time in Osaka, and my phone died while I was looking for my hotel.** I'd been taking pictures all day, so I should have seen it coming. **I had no map, no translator, and no idea where I was.** That's when I realized I didn't even remember the name of the hotel. Everything was on my phone! **Luckily, an old man at a convenience store drew me a map on the back of a receipt.** **Thanks to him, I found the hotel, and I still keep that receipt in my wallet.** After that, I bought a power bank, and I also write down important things on paper. It sounds old-fashioned, but paper never runs out of battery.
+The worst timing ever was on a trip abroad. **On my first night in Macau, I went to a casino just for fun, and I actually won a little money.** I'd been taking pictures all day, so I should have seen it coming. **But when I came out, my phone was dead, and I had no idea how to get back to my hotel.** That's when I realized I didn't even remember the name of the hotel. Everything was on my phone! I could only describe what the building looked like. **Luckily, a security guard drew me a map on the back of a receipt.** **Thanks to him, I found the hotel, and I still keep that receipt in my wallet.** After that, I bought a power bank, and I also write down important things on paper. It sounds old-fashioned, but paper never runs out of battery.
 
 ## 교통
 
@@ -490,9 +502,9 @@ In Korea, public transportation is really good, especially in big cities. Most p
 
 **질문:** Tell me about a time you had trouble getting somewhere.
 
-**뼈대:** 오사카 지하철 / 꺼짐 / 영수증 지도
+**뼈대:** 마카오 / 막차 놓침 / 꺼짐 / 걸어서
 
-I had a really hard time getting to my hotel in Japan once. I got off at the wrong station, and then things got worse. **It was my first time in Osaka, and my phone died while I was looking for my hotel.** **I had no map, no translator, and no idea where I was.** I walked up and down the same street three times. **Luckily, an old man at a convenience store drew me a map on the back of a receipt.** It turned out that I was only five minutes away! **Thanks to him, I found the hotel, and I still keep that receipt in my wallet.** I've learned to check the route before I leave, not on the way. And I always take a screenshot of the map, just in case.
+I had a really hard time getting back to my hotel once. **On my first night in Macau, I went to a casino just for fun, and I actually won a little money.** I was having so much fun that I missed the last shuttle bus. **But when I came out, my phone was dead, and I had no idea how to get back to my hotel.** I couldn't call a taxi or check the map. I walked up and down the same street three times. **Luckily, a security guard drew me a map on the back of a receipt.** It turned out that I was only ten minutes away on foot! **Thanks to him, I found the hotel, and I still keep that receipt in my wallet.** I've learned to check the route before I leave, not on the way. And I always take a screenshot of the map, just in case.
 
 ## 날씨·계절
 
@@ -510,7 +522,7 @@ Korea has four seasons, and they're all very different. Spring is warm and full 
 
 **뼈대:** 산책 / 소나기 / 카페
 
-That happens a lot in summer, but one day really stands out. I was planning to spend the whole afternoon at the park. **It was sunny when I left home, but out of nowhere, it started pouring.** The forecast had said zero percent chance of rain. Zero! **I didn't have an umbrella, so I ran into the nearest cafe, completely soaked.** **The owner handed me a towel, and guess what was playing? Antifreeze by The Black Skirts!** **So I just sat by the window with a hot latte and waited for the rain to stop.** My plan was completely ruined, but I ended up finding my favorite cafe. So I don't really get upset about rain anymore. I still don't trust the forecast, though.
+That happens a lot in summer, but one day really stands out. I was planning to spend the whole afternoon at the park. **It was sunny when I left home, but out of nowhere, it started pouring.** The forecast had said zero percent chance of rain. Zero! **I didn't have an umbrella, so I ran into the nearest cafe, completely soaked.** **The owner handed me a towel and a hot latte, and told me it was on the house.** **So I just sat by the window, listened to music, and waited for the rain to stop.** My plan was completely ruined, but I ended up finding my favorite cafe. So I don't really get upset about rain anymore. I still don't trust the forecast, though.
 
 ## 재활용
 
@@ -554,17 +566,17 @@ Last year, I bought a tent online because my old one was useless in the wind. Th
 
 **질문:** What do you do to stay healthy?
 
-**뼈대:** 걷기 / 물 / 잠
+**뼈대:** 3분할 운동 / 식단 / 잠 / 마음
 
-I try to keep it simple. First, I move every day. I walk after dinner, and I go to the gym or jog a few times a week. Second, I try to eat real food. I'm not perfect, and I still order fried chicken, but I make sure I eat some vegetables, too. Most importantly, I try to get enough sleep. When I don't sleep well, everything falls apart. I also think mental health matters just as much. For me, that means good music, long walks, and a day off at home once in a while.
+I try to keep it simple. First, I move every day. I do a three-day split at the gym, and on the other days, I jog or take a walk in the park. Second, I try to eat real food. I'm not perfect, and I still order fried chicken, but I make sure I eat some vegetables, too. Most importantly, I try to get enough sleep. When I don't sleep well, everything falls apart. I also think mental health matters just as much. For me, that means good music, long walks, and a day off at home once in a while.
 
 ### Q2. 경험 ★★
 
 **질문:** Tell me about a time you had a health problem or got hurt.
 
-**뼈대:** 운동 무리 / 근육통 / 휴식
+**뼈대:** 스쿼트 / 바벨 / 손목 / 병원 / 휴식
 
-It wasn't anything serious, but I did hurt myself exercising last year. **I hadn't worked out in months, but I pushed myself way too hard.** I thought I could do everything I used to do. Well, my body didn't agree. **The next morning, my legs were so sore that I could barely get out of bed.** I had to cancel all my plans and lie on the couch with an ice pack. The doctor told me to rest for a week, and that was harder than the exercise. **Since then, I've always warmed up first and taken it slow.** I also listen to my body a lot more now. If something hurts, I stop. It sounds obvious, but I had to learn it the hard way.
+The worst injury I've had was from working out. **I was doing squats at the gym, and I put way too much weight on the bar.** I thought I could handle it. Well, my body didn't agree. **I lost my balance, dropped the barbell, and hurt my wrist.** **The next day, it was so swollen that I couldn't even hold a cup of coffee.** I went to the doctor, and luckily, nothing was broken. But I had to wear a wrist brace and stay away from the gym for a month. You don't realize how much you use your wrist until you can't. Even brushing my teeth was hard! **Since then, I've always checked my form first and added weight slowly.** I also listen to my body a lot more now. If something hurts, I stop.
 
 # 11~13번
 
@@ -582,17 +594,17 @@ Hi there! I'm calling about The Black Skirts concert next month. I'm a huge fan,
 
 **질문:** You have a ticket, but you can't go to the concert. Call your friend, explain the situation, and offer two or three alternatives.
 
-**뼈대:** 사과 / 이유 / 대안 세 가지
+**뼈대:** 사과 / 손목 부상 / 대안 세 가지
 
-Hey, it's me. Listen, I'm so sorry, but I've got some bad news. You know the concert tomorrow? I don't think I can make it. I hurt my leg at the gym, and I can barely walk. I feel terrible because we've been waiting for this for months. So here's what I'm thinking. You could take your sister instead, and she can have my ticket for free. Or, if you don't want to go without me, I could try to sell both tickets and get us seats for the next show. Or we could just order food and watch a live video at my place. What do you think? Call me back, okay?
+Hey, it's me. Listen, I'm so sorry, but I've got some bad news. You know the concert tomorrow? I don't think I can make it. I dropped a barbell at the gym and hurt my wrist, and the doctor told me to stay home and rest. I feel terrible because we've been waiting for this for months. So here's what I'm thinking. You could take your sister instead, and she can have my ticket for free. Or, if you don't want to go without me, I could try to sell both tickets and get us seats for the next show. Or we could just order food and watch a live video at my place. What do you think? Call me back, okay?
 
 ### Q3. 13 관련 경험 ★★★
 
 **질문:** Have you ever had to cancel or change your plans? Tell me what happened.
 
-**뼈대:** 운동 무리 / 약속 취소 / 친구가 옴
+**뼈대:** 볼링 약속 / 손목 부상 / 취소 / 친구가 옴
 
-Yes, actually, something very similar happened to me last year. I had plans to go hiking with my friends on a Sunday. The problem was that I'd gone to the gym the day before. **I hadn't worked out in months, but I pushed myself way too hard.** **The next morning, my legs were so sore that I could barely get out of bed.** There was no way I could climb a mountain. I called my friends and apologized about ten times. I thought they'd be upset, but they showed up at my door with pizza instead! We spent the whole day watching movies. **Since then, I've always warmed up first and taken it slow.** And I never go to the gym the day before a trip.
+Yes, actually, something like that happened to me last year. I had plans to go bowling with my friends on a Sunday. The problem was what happened the day before. **I was doing squats at the gym, and I put way too much weight on the bar.** **I lost my balance, dropped the barbell, and hurt my wrist.** **The next day, it was so swollen that I couldn't even hold a cup of coffee.** So bowling was out of the question. I called my friends and apologized about ten times. I thought they'd be upset, but they showed up at my door with pizza instead! We spent the whole day watching Harry Potter. **Since then, I've always checked my form first and added weight slowly.** And I never do squats the day before I have plans.
 
 # 14~15번
 
