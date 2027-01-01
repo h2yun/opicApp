@@ -1,6 +1,6 @@
 import Dexie, { type EntityTable } from 'dexie'
-import base from '@/content/content.json'
 import { api, type Voice } from './api'
+import { baseContent } from './base-content'
 import { answerSentences } from './content'
 import type { ReviewItem } from './review'
 import { coreStorySchema, questionSchema, type Content, type CoreStory, type Feedback, type LineAnalysis, type Question } from './schema'
@@ -15,7 +15,7 @@ export type Attempt = {
   feedback?: Feedback
 }
 
-export const baseContent = base as Content
+export { baseContent }
 
 export const db = new Dexie('opic') as Dexie & {
   storyEdits: EntityTable<CoreStory, 'id'>

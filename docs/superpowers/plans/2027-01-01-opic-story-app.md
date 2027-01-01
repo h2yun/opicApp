@@ -368,7 +368,7 @@ usePlayer(lines: { en: string; voice: 'A'|'B'; emotion: string }[]): { index: nu
 
 - [ ] 키가 없으면 요청하지 않고 `no_key` 오류와 설정으로 가는 안내를 보여준다.
 - [ ] 키는 `x-goog-api-key` 헤더로만 보내고, 오류 문구와 백업에 나오지 않는다.
-- [ ] 400/401/403의 키 오류는 `bad_key`, 429는 `rate_limited`, 연결 실패는 `network`로 구분한다. 60초 동안 답이 없으면 끊는다.
+- [ ] 400/401/403의 키 오류는 `bad_key`, 429는 `rate_limited`, 연결 실패는 `network`로 구분한다. 120초 동안 답이 없으면 끊는다(3분 녹음 분석에 여유를 둔다).
 - [ ] 정적 내보내기 결과로 전체 흐름 e2e가 통과한다.
 
 ### Task 10: 안드로이드 앱

@@ -1,8 +1,8 @@
 'use client'
 import { useCallback, useEffect, useState } from 'react'
 import { getAnalysis } from '@/lib/db'
-import { errorMessage } from '@/lib/error-message'
 import type { LineAnalysis as Analysis } from '@/lib/schema'
+import { ErrorNote } from './ErrorNote'
 
 const FIELDS: [keyof Analysis, string][] = [
   ['ko', '해석'],
@@ -14,14 +14,14 @@ const FIELDS: [keyof Analysis, string][] = [
 
 export function LineAnalysis({ sentence, question }: { sentence: string; question: string }) {
   const [result, setResult] = useState<Analysis>()
-  const [error, setError] = useState<string>()
+  const [error, setError] = useState<unknown>()
 
   const load = useCallback(() => {
     let active = true
     setError(undefined)
     getAnalysis(sentence, question).then(
       (r) => active && setResult(r),
-      (e) => active && setError(errorMessage(e)),
+      (e) => active && setError(e),
     )
     return () => {
       active = false
@@ -31,10 +31,9 @@ export function LineAnalysis({ sentence, question }: { sentence: string; questio
 
   if (error)
     return (
-      <div className="error" role="alert">
-        <p>{error}</p>
+      <ErrorNote error={error}>
         <button onClick={() => load()}>다시 시도</button>
-      </div>
+      </ErrorNote>
     )
   if (!result) return <p className="muted">문장을 분석하고 있어요…</p>
   return (

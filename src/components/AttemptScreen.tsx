@@ -3,7 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import Link from 'next/link'
 import { useCallback, useEffect, useState } from 'react'
 import { db, requestFeedback } from '@/lib/db'
-import { errorMessage } from '@/lib/error-message'
+import { ErrorNote } from './ErrorNote'
 import { FeedbackView } from './FeedbackView'
 import { Shell, StepNav } from './Shell'
 
@@ -19,14 +19,14 @@ function Recording({ audio }: { audio: Blob }) {
 
 export function AttemptScreen({ id }: { id: string }) {
   const attempt = useLiveQuery(async () => (await db.attempts.get(id)) ?? null, [id])
-  const [error, setError] = useState<string>()
+  const [error, setError] = useState<unknown>()
 
   const run = useCallback(async () => {
     setError(undefined)
     try {
       await requestFeedback(id)
     } catch (e) {
-      setError(errorMessage(e))
+      setError(e)
     }
   }, [id])
 
@@ -68,11 +68,7 @@ export function AttemptScreen({ id }: { id: string }) {
           ) : error || attempt.status === 'failed' ? (
             <section className="notice">
               <p>녹음은 이 기기에 저장되어 있어요.</p>
-              {error && (
-                <p className="error" role="alert">
-                  {error}
-                </p>
-              )}
+              {!!error && <ErrorNote error={error} />}
               <button className="primary" onClick={() => void run()}>
                 다시 분석
               </button>

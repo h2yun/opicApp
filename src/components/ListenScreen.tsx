@@ -5,6 +5,7 @@ import { answerLines, questionLine } from '@/lib/lines'
 import type { Content, Question } from '@/lib/schema'
 import { usePlayer } from '@/lib/use-player'
 import { LineAnalysis } from './LineAnalysis'
+import { ErrorNote } from './ErrorNote'
 import { Shell, StepNav } from './Shell'
 
 export function ListenScreen({ content, question }: { content: Content; question: Question }) {
@@ -41,11 +42,7 @@ export function ListenScreen({ content, question }: { content: Content; question
         ))}
       </ol>
       <div className="dock">
-        {error && (
-          <p className="error" role="alert">
-            {error}
-          </p>
-        )}
+        {!!error && <ErrorNote error={error} fallback="음성을 재생하지 못했습니다. 다시 시도해 주세요." />}
         {index === null ? (
           <button className="primary" onClick={playAll}>
             전체 듣기

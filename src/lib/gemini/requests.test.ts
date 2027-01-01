@@ -1,5 +1,6 @@
 import { expect, it, vi } from 'vitest'
-import { analyzeLine, analyzeSpeech, getClient, normalizeAudioMime, synthesize, type GeminiClient } from './gemini'
+import type { GeminiClient } from './client'
+import { analyzeLine, analyzeSpeech, normalizeAudioMime, synthesize } from './requests'
 
 const client = (...results: (object | Error)[]) => {
   const create = vi.fn(async (_req: Record<string, any>) => {
@@ -78,15 +79,6 @@ it('음성은 목소리를 나눠 만든다', async () => {
   expect(JSON.stringify(req.generation_config)).toContain('Puck')
 })
 
-it('Gemini 오류를 구분한다', async () => {
-  const limited = Object.assign(new Error('x'), { status: 429 })
-  await expect(synthesize(client(limited), 'Hi', 'A', 'casual')).rejects.toMatchObject({ code: 'rate_limited' })
-  await expect(synthesize(client(new Error('boom')), 'Hi', 'A', 'casual')).rejects.toMatchObject({ code: 'upstream' })
+it('음성이 없는 응답은 오류로 알린다', async () => {
   await expect(synthesize(client({}), 'Hi', 'A', 'casual')).rejects.toMatchObject({ code: 'bad_response' })
-})
-
-it('키가 없으면 no_key 오류를 낸다', () => {
-  vi.stubEnv('GEMINI_API_KEY', '')
-  expect(() => getClient()).toThrow(expect.objectContaining({ code: 'no_key' }))
-  vi.unstubAllEnvs()
 })

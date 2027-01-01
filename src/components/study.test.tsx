@@ -4,7 +4,8 @@ import { beforeEach, expect, it, vi } from 'vitest'
 import { answerSentences } from '@/lib/content'
 import { baseContent, db } from '@/lib/db'
 import * as dbModule from '@/lib/db'
-import { ApiError } from '@/lib/api'
+import { ApiError } from '@/lib/api-error'
+import { canLeave } from '@/lib/leave-guard'
 import { sampleFeedback, silentFeedback } from '@/lib/test-helpers'
 import { AttemptScreen } from './AttemptScreen'
 import { ListenScreen } from './ListenScreen'
@@ -49,10 +50,11 @@ it('듣기: 질문은 B, 답변은 A 목소리로 차례로 재생한다', async
 })
 
 it('듣기: 음성을 만들지 못하면 이유를 보여준다', async () => {
-  vi.spyOn(dbModule, 'getSpeech').mockRejectedValue(new ApiError('no_key', '서버에 GEMINI_API_KEY가 없습니다.'))
+  vi.spyOn(dbModule, 'getSpeech').mockRejectedValue(new ApiError('no_key'))
   render(<ListenScreen {...props} />)
   await userEvent.click(screen.getByRole('button', { name: '전체 듣기' }))
-  expect(await screen.findByRole('alert')).toHaveTextContent('GEMINI_API_KEY')
+  expect(await screen.findByRole('alert')).toHaveTextContent('API 키')
+  expect(screen.getByRole('link', { name: '설정 열기' })).toHaveAttribute('href', '/settings')
 })
 
 it('따라하기: 가리면 이야기 문장이 사라지고 탭하면 보인다', async () => {
@@ -82,6 +84,27 @@ it('말하기: 마이크를 거부하면 허용 방법을 알려준다', async (
   expect(await screen.findByRole('alert')).toHaveTextContent(/마이크.*허용/)
 })
 
+it('말하기: 녹음 중에 나가려 하면 먼저 묻는다', async () => {
+  vi.stubGlobal('MediaRecorder', class {
+    static isTypeSupported = () => true
+    state = 'inactive'
+    start() { this.state = 'recording' }
+    stop() { this.state = 'inactive' }
+  })
+  Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia: async () => ({ getTracks: () => [] }) }, configurable: true })
+  const confirm = vi.fn(() => false)
+  vi.stubGlobal('confirm', confirm)
+  render(<SpeakScreen {...props} />)
+  expect(canLeave()).toBe(true)
+  await userEvent.click(screen.getByRole('button', { name: '녹음 시작' }))
+  await screen.findByRole('button', { name: /녹음 끝내기/ })
+  const click = new MouseEvent('click', { bubbles: true, cancelable: true })
+  screen.getByRole('link', { name: '뒤로' }).dispatchEvent(click)
+  expect(confirm).toHaveBeenCalledWith(expect.stringContaining('녹음'))
+  expect(click.defaultPrevented).toBe(true)
+  expect(canLeave()).toBe(false)
+})
+
 const attempt = (over: object) => db.attempts.put({ id: 'a1', questionId: '06-4', createdAt: 1, status: 'done', audio, ...over })
 
 it('피드백: 저장을 두 번 눌러도 복습 항목은 하나고 진도를 지우지 않는다', async () => {
@@ -106,13 +129,13 @@ it('피드백: 말소리가 없으면 안내와 다시 녹음만 보인다', asy
 
 it('피드백: 실패한 녹음은 다시 듣고 다시 분석할 수 있다', async () => {
   await attempt({ status: 'failed' })
-  const run = vi.spyOn(dbModule, 'requestFeedback').mockRejectedValue(new ApiError('upstream', '연결 실패'))
+  const run = vi.spyOn(dbModule, 'requestFeedback').mockRejectedValue(new ApiError('upstream'))
   render(<AttemptScreen id="a1" />)
   const again = await screen.findByRole('button', { name: '다시 분석' })
   expect(screen.getByLabelText('내 녹음')).toBeInTheDocument()
   expect(run).not.toHaveBeenCalled()
   await userEvent.click(again)
-  expect(await screen.findByRole('alert')).toHaveTextContent('연결 실패')
+  expect(await screen.findByRole('alert')).toHaveTextContent('Gemini')
 })
 
 it('피드백: 분석 중에 새로고침했으면 이어서 분석한다', async () => {

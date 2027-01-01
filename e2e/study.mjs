@@ -1,10 +1,27 @@
-// 실행 중인 앱(기본 http://localhost:3000)에서 하루 학습 흐름을 확인한다. Gemini 응답은 가로채서 가짜로 준다.
+// 빌드한 앱(out/)에서 하루 학습 흐름을 확인한다. Gemini 응답은 가로채서 가짜로 준다.
 import { createRequire } from 'node:module'
-import { mkdirSync } from 'node:fs'
+import { createServer } from 'node:http'
+import { mkdirSync, readFileSync } from 'node:fs'
+import { extname, join, normalize } from 'node:path'
 import assert from 'node:assert/strict'
 
 const { chromium } = createRequire(import.meta.url)('playwright')
-const base = process.env.BASE_URL ?? 'http://localhost:3000'
+
+// 안드로이드 앱 안의 서버(Capacitor)처럼, 확장자가 없는 주소에는 늘 index.html을 준다.
+const out = new URL('../out/', import.meta.url).pathname
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.txt': 'text/plain', '.png': 'image/png' }
+const server = createServer((req, res) => {
+  const path = decodeURIComponent(new URL(req.url, 'http://x').pathname)
+  const file = extname(path) ? normalize(path) : '/index.html'
+  try {
+    const body = readFileSync(join(out, file))
+    res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }).end(body)
+  } catch {
+    res.writeHead(404).end()
+  }
+})
+await new Promise((done) => server.listen(0, '127.0.0.1', done))
+const base = `http://127.0.0.1:${server.address().port}`
 const shots = process.env.SHOTS
 if (shots) mkdirSync(shots, { recursive: true })
 
@@ -40,9 +57,21 @@ try {
 
   let speech = 0
   let sent
-  await page.route('**/api/speech', (r) => { speech++; return r.fulfill({ contentType: 'audio/wav', body: wav(0.25) }) })
-  await page.route('**/api/analyze', (r) => r.fulfill({ json: analysis }))
-  await page.route('**/api/feedback', (r) => { sent = r.request().postDataBuffer(); return r.fulfill({ json: feedback }) })
+  const reply = (r, content) =>
+    r.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: { steps: [{ type: 'thought' }, { type: 'model_output', content: [content] }] } })
+  await page.route('https://generativelanguage.googleapis.com/**', (r) => {
+    if (r.request().method() === 'OPTIONS')
+      return r.fulfill({ headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type,x-goog-api-key' } })
+    assert.equal(r.request().headers()['x-goog-api-key'], 'test-key')
+    const body = r.request().postDataJSON()
+    if (body.response_format.type === 'audio') {
+      speech++
+      return reply(r, { type: 'audio', data: wav(0.25).toString('base64'), mime_type: 'audio/wav' })
+    }
+    const audio = body.input.find((i) => i.type === 'audio')
+    if (audio) sent = audio
+    return reply(r, { type: 'text', text: JSON.stringify(audio ? feedback : analysis) })
+  })
 
   const check = async (name) => {
     const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
@@ -50,15 +79,30 @@ try {
     if (shots) await page.screenshot({ path: `${shots}/${name}.png` })
   }
 
-  await page.goto(base)
-  await page.getByRole('link', { name: '듣기부터 시작하기' }).waitFor()
+  const home = async () => {
+    await page.goto(base)
+    await page.getByRole('link', { name: '듣기부터 시작하기' }).waitFor()
+  }
+  const openTopic = async () => {
+    await home()
+    await page.getByRole('link', { name: /공원가기/ }).click()
+    await page.waitForURL('**/topic/06')
+  }
+
+  await home()
+  await page.getByRole('link', { name: 'API 키 넣기' }).click()
+  await page.getByLabel('Gemini API 키').fill('test-key')
+  await page.getByRole('button', { name: '키 저장' }).click()
+  await page.getByText('키가 저장되어 있어요.').waitFor()
+  await check('0-settings')
+  await home()
   await check('1-home')
-  await page.getByRole('link', { name: /공원가기/ }).click()
-  await page.waitForURL('**/topic/06')
+  await openTopic()
   await page.getByText('공원에서 만난 버스킹').waitFor()
   await check('2-topic')
 
-  await page.goto(`${base}/question/06-4/listen`)
+  const question = page.locator('main li').filter({ has: page.locator('a[href="/question/06-4/listen"]') })
+  await question.locator('a[href="/question/06-4/listen"]').click()
   await page.getByRole('button', { name: '전체 듣기' }).click()
   await page.locator('.playing').waitFor()
   await page.getByRole('button', { name: '전체 듣기' }).waitFor({ timeout: 20000 })
@@ -82,37 +126,44 @@ try {
   await check('5-speak')
   await page.getByRole('button', { name: /녹음 끝내기/ }).click()
 
-  await page.waitForURL('**/attempt/*')
+  await page.waitForURL('**/attempt?id=*')
   await page.getByText('I went to the park yesterday').waitFor()
-  assert.ok(sent.length > 1000, '녹음이 전송되어야 한다')
+  assert.equal(sent.mime_type, 'audio/webm')
+  assert.ok(sent.data.length > 1000, '녹음이 전송되어야 한다')
   await page.getByRole('button', { name: '복습에 저장' }).click()
   await page.getByText('저장됨').waitFor()
   await check('6-feedback')
 
-  await page.reload()
+  // 앱을 껐다 켠 것처럼 첫 화면부터 다시 열어도 기록이 남아 있어야 한다.
+  await openTopic()
+  await question.getByText('1번 연습함').click()
+  await question.locator('a[href^="/attempt?id="]').click()
   await page.getByText('저장됨').waitFor()
   await page.getByLabel('내 녹음').waitFor()
 
   await page.clock.setFixedTime(Date.now() + 86400_000)
-  await page.goto(`${base}/review`)
+  await home()
+  await page.getByRole('link', { name: /오늘 복습할 표현/ }).getByText('1개').waitFor()
+  await page.getByRole('link', { name: /오늘 복습할 표현/ }).click()
   await page.getByRole('button', { name: '확인' }).click()
   await check('7-review')
   await page.getByRole('button', { name: '맞음' }).click()
   await page.getByText('오늘 복습을 마쳤어요').waitFor()
 
-  await page.goto(`${base}/core/2`)
-  await page.getByRole('button', { name: '저장' }).waitFor()
-  await check('8-core')
-  for (const path of ['/question/06-4/edit', '/settings', '/login']) {
-    await page.goto(base + path)
-    await page.locator('main').waitFor()
-    await check(path.replaceAll('/', '_'))
-  }
-  await page.goto(base)
+  await openTopic()
+  await question.locator('a[href="/question/06-4/edit"]').click()
+  await page.getByRole('button', { name: '저장', exact: true }).waitFor()
+  await check('8-edit')
+  await page.locator('a[href="/core/2"]').first().click()
+  await page.waitForURL('**/core/2')
+  await page.getByText(/질문 3개의 답변이/).waitFor()
+  await check('9-core')
+  await home()
   await page.getByRole('link', { name: /공원가기/ }).getByText('1/4').waitFor()
 
   assert.deepEqual(problems, [])
   console.log('PASS')
 } finally {
   await browser.close()
+  server.close()
 }

@@ -1,43 +1,14 @@
-import { GoogleGenAI } from '@google/genai'
 import { z } from 'zod'
 import { feedbackSchema, lineAnalysisSchema, type Feedback, type FeedbackPoint, type LineAnalysis } from '@/lib/schema'
+import { ApiError } from '../api-error'
+import type { GeminiClient } from './client'
 import { ANALYZE_PROMPT, FEEDBACK_PROMPT } from './prompts'
 
-export type GeminiClient = {
-  interactions: {
-    create(req: Record<string, unknown>): Promise<{
-      output_text?: string
-      output_audio?: { data?: string; mime_type?: string }
-    }>
-  }
-}
-export type GeminiErrorCode = 'no_key' | 'bad_response' | 'rate_limited' | 'upstream'
-
-export class GeminiError extends Error {
-  constructor(public code: GeminiErrorCode, cause?: unknown) {
-    super(code, { cause })
-    this.name = 'GeminiError'
-  }
-}
-
-const textModel = () => process.env.GEMINI_TEXT_MODEL || 'gemini-3.8-flash'
-const ttsModel = () => process.env.GEMINI_TTS_MODEL || 'gemini-3.8-flash-tts'
+const TEXT_MODEL = 'gemini-3.8-flash'
+const TTS_MODEL = 'gemini-3.8-flash-tts'
 const VOICES = { A: 'Kore', B: 'Puck' } as const
 
-export function getClient(): GeminiClient {
-  const apiKey = process.env.GEMINI_API_KEY
-  if (!apiKey) throw new GeminiError('no_key')
-  return new GoogleGenAI({ apiKey }) as unknown as GeminiClient
-}
-
-async function call(client: GeminiClient, req: Record<string, unknown>) {
-  try {
-    return await client.interactions.create({ ...req, store: false })
-  } catch (e) {
-    const status = (e as { status?: number; statusCode?: number }).status ?? (e as { statusCode?: number }).statusCode
-    throw new GeminiError(status === 429 ? 'rate_limited' : 'upstream', e)
-  }
-}
+const call = (client: GeminiClient, req: Record<string, unknown>) => client.interactions.create({ ...req, store: false })
 
 async function callJson<T, R = T>(
   client: GeminiClient,
@@ -46,21 +17,20 @@ async function callJson<T, R = T>(
   input: unknown[],
   refine: (value: T) => R = (value) => value as unknown as R,
 ): Promise<R> {
-  let cause: unknown
   for (let attempt = 0; attempt < 2; attempt++) {
     const res = await call(client, {
-      model: textModel(),
+      model: TEXT_MODEL,
       system_instruction: system,
       input,
       response_format: { type: 'text', mime_type: 'application/json', schema: z.toJSONSchema(schema, { io: 'input' }) },
     })
     try {
       return refine(schema.parse(JSON.parse(res.output_text ?? '')))
-    } catch (e) {
-      cause = e
+    } catch {
+      // 형식이 틀린 답은 한 번만 다시 요청한다.
     }
   }
-  throw new GeminiError('bad_response', cause)
+  throw new ApiError('bad_response')
 }
 
 export function analyzeLine(client: GeminiClient, args: { sentence: string; question: string }): Promise<LineAnalysis> {
@@ -69,13 +39,13 @@ export function analyzeLine(client: GeminiClient, args: { sentence: string; ques
 
 export async function synthesize(client: GeminiClient, text: string, voice: 'A' | 'B', emotion: string) {
   const res = await call(client, {
-    model: ttsModel(),
+    model: TTS_MODEL,
     input: [{ type: 'text', text, annotations: [{ type: 'speech_metadata', style: emotion }] }],
     response_format: { type: 'audio', mime_type: 'audio/mp3' },
     generation_config: { speech_config: [{ voice: VOICES[voice], language: 'en-US' }] },
   })
   const audio = res.output_audio
-  if (!audio?.data) throw new GeminiError('bad_response')
+  if (!audio?.data) throw new ApiError('bad_response')
   return { data: audio.data, mimeType: audio.mime_type ?? 'audio/mp3' }
 }
 

@@ -1,6 +1,7 @@
 'use client'
 import { useLiveQuery } from 'dexie-react-hooks'
 import Link from 'next/link'
+import { getApiKey } from '@/lib/api-key'
 import { questionsUsing } from '@/lib/content'
 import { db } from '@/lib/db'
 import { isDue } from '@/lib/review'
@@ -20,6 +21,14 @@ export function HomeScreen() {
 
   return (
     <Shell title="오픽 돌려쓰기" action={<Link href="/settings">설정</Link>}>
+      {!getApiKey() && (
+        <section className="key-note">
+          <p>Gemini API 키를 넣으면 음성 듣기, 문장 분석, 말하기 피드백을 쓸 수 있어요.</p>
+          <Link className="button" href="/settings">
+            API 키 넣기
+          </Link>
+        </section>
+      )}
       {today && (
         <section className="today" aria-labelledby="today">
           <h2 id="today">

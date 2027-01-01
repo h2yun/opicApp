@@ -47,7 +47,7 @@ export function TopicScreen({ content, topic, attempts }: { content: Content; to
                   <ul>
                     {mine.map((a) => (
                       <li key={a.id}>
-                        <Link href={`/attempt/${a.id}`}>{when.format(a.createdAt)}</Link>
+                        <Link href={`/attempt?id=${a.id}`}>{when.format(a.createdAt)}</Link>
                         {a.status !== 'done' && <span className="muted"> 분석 전</span>}
                       </li>
                     ))}

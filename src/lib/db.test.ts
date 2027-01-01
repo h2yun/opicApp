@@ -1,11 +1,11 @@
 // @vitest-environment node
 import { beforeEach, expect, it, vi } from 'vitest'
 import base from '@/content/content.json'
-import { ApiError } from './api'
+import { ApiError } from './api-error'
 import { answerSentences, questionsUsing } from './content'
 import { db, getAnalysis, getSpeech, loadContent, requestFeedback, resetEdit, saveAttempt, saveQuestionEdit, saveStoryEdit } from './db'
 import type { Content } from './schema'
-import { apiFailure, sampleFeedback } from './test-helpers'
+import { geminiAudio, geminiFailure, geminiJson, sampleFeedback } from './test-helpers'
 
 const content = base as Content
 const audio = new Blob(['abc'], { type: 'audio/webm' })
@@ -17,16 +17,17 @@ beforeEach(async () => {
   await Promise.all(db.tables.map((t) => t.clear()))
   fetchMock.mockReset()
   vi.stubGlobal('fetch', fetchMock)
+  vi.stubGlobal('localStorage', { getItem: () => 'KEY' })
 })
 
 it('피드백이 실패해도 녹음이 남고 다시 요청할 수 있다', async () => {
   const id = await saveAttempt({ questionId: '06-4', audio })
-  fetchMock.mockResolvedValueOnce(apiFailure(502, 'upstream'))
+  fetchMock.mockResolvedValueOnce(geminiFailure(503))
   await expect(requestFeedback(id)).rejects.toBeInstanceOf(ApiError)
   const saved = await db.attempts.get(id)
   expect(saved?.status).toBe('failed')
   expect(await saved?.audio?.text()).toBe('abc')
-  fetchMock.mockResolvedValueOnce(Response.json(sampleFeedback))
+  fetchMock.mockResolvedValueOnce(geminiJson(sampleFeedback))
   expect(await requestFeedback(id)).toMatchObject({ status: 'done', feedback: sampleFeedback })
 })
 
@@ -39,13 +40,13 @@ it('연결이 끊겨도 실패로 남는다', async () => {
 
 it('같은 시도를 동시에 분석해도 요청은 한 번이다', async () => {
   const id = await saveAttempt({ questionId: '06-4', audio })
-  fetchMock.mockResolvedValue(Response.json(sampleFeedback))
+  fetchMock.mockResolvedValue(geminiJson(sampleFeedback))
   await Promise.all([requestFeedback(id), requestFeedback(id)])
   expect(fetchMock).toHaveBeenCalledTimes(1)
 })
 
 it('같은 문장은 음성을 한 번만 요청한다', async () => {
-  fetchMock.mockImplementation(async () => new Response(audio))
+  fetchMock.mockImplementation(async () => geminiAudio('abc'))
   await Promise.all([getSpeech('Hi', 'A', 'casual'), getSpeech('Hi', 'A', 'casual')])
   await getSpeech('Hi', 'A', 'casual')
   expect(fetchMock).toHaveBeenCalledTimes(1)
@@ -54,7 +55,7 @@ it('같은 문장은 음성을 한 번만 요청한다', async () => {
 })
 
 it('저장 공간이 없어도 받은 음성은 들려준다', async () => {
-  fetchMock.mockResolvedValue(new Response(audio))
+  fetchMock.mockResolvedValue(geminiAudio('abc'))
   const put = vi.spyOn(db.speech, 'put').mockRejectedValue(new Error('QuotaExceededError'))
   expect(await (await getSpeech('Hi', 'A', 'casual')).text()).toBe('abc')
   put.mockRestore()
@@ -62,7 +63,7 @@ it('저장 공간이 없어도 받은 음성은 들려준다', async () => {
 
 it('문장 분석은 기기에 저장해 다시 쓴다', async () => {
   const analysis = { ko: '안녕', tense: '현재', grammar: '인사', whyGood: '자연', howToReuse: '첫인사' }
-  fetchMock.mockResolvedValue(Response.json(analysis))
+  fetchMock.mockResolvedValue(geminiJson(analysis))
   expect(await getAnalysis('Hi.', 'Q')).toEqual(analysis)
   expect(await getAnalysis('Hi.', 'Q')).toEqual(analysis)
   expect(fetchMock).toHaveBeenCalledTimes(1)

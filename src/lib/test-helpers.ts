@@ -14,5 +14,8 @@ export const silentFeedback: Feedback = {
   criteria: { tense: '', flow: '', expression: '', relevance: '', memorized: '' },
   pronunciationNote: '',
 }
-export const apiFailure = (status: number, code: string, message = '실패') =>
-  Response.json({ error: { code, message } }, { status })
+const gemini = (content: object) => Response.json({ steps: [{ type: 'model_output', content: [content] }] })
+export const geminiJson = (value: unknown) => gemini({ type: 'text', text: JSON.stringify(value) })
+export const geminiAudio = (data: string) => gemini({ type: 'audio', data: btoa(data), mime_type: 'audio/mp3' })
+export const geminiFailure = (status: number, reason = 'UNAVAILABLE') =>
+  Response.json([{ error: { code: status, details: [{ reason }] } }], { status })

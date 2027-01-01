@@ -1,4 +1,5 @@
 'use client'
+import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '@/lib/db'
 import { newReviewItem } from '@/lib/review'
@@ -25,6 +26,11 @@ export function FeedbackView({ attemptId, feedback }: { attemptId: string; feedb
     async () => new Set((await db.reviews.toArray()).filter((r) => r.attemptId === attemptId).map((r) => r.original)),
     [attemptId],
   )
+  const [failed, setFailed] = useState(false)
+  const save = async (p: FeedbackPoint) => {
+    setFailed(false)
+    await saveToReview(attemptId, p).catch(() => setFailed(true))
+  }
   return (
     <>
       <section>
@@ -39,11 +45,16 @@ export function FeedbackView({ attemptId, feedback }: { attemptId: string; feedb
               {saved?.has(p.original) ? (
                 <p className="saved">저장됨</p>
               ) : (
-                <button onClick={() => void saveToReview(attemptId, p)}>복습에 저장</button>
+                <button onClick={() => void save(p)}>복습에 저장</button>
               )}
             </li>
           ))}
         </ul>
+        {failed && (
+          <p className="error" role="alert">
+            저장하지 못했어요. 기기 저장 공간을 확인해 주세요.
+          </p>
+        )}
       </section>
       <section>
         <h2>항목별로 보면</h2>

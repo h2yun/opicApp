@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Voice } from './api'
 import { getSpeech } from './db'
-import { errorMessage } from './error-message'
+import { keepAwake } from './native'
 
 export type PlayerLine = { en: string; voice: Voice; emotion: string }
 
@@ -12,7 +12,7 @@ const SILENCE = 'data:audio/wav;base64,' + 'UklGRsQAAABXQVZFZm10IBAAAAABAAEAQB8A
 export function usePlayer(lines: PlayerLine[]) {
   const [index, setIndex] = useState<number | null>(null)
   const [loading, setLoading] = useState(false)
-  const [error, setError] = useState<string>()
+  const [error, setError] = useState<unknown>()
   const audio = useRef<HTMLAudioElement | null>(null)
   const run = useRef(0)
   const release = useRef(() => {})
@@ -30,6 +30,12 @@ export function usePlayer(lines: PlayerLine[]) {
   }, [halt])
 
   useEffect(() => halt, [halt])
+  const active = index !== null
+  useEffect(() => {
+    if (!active) return
+    keepAwake(true)
+    return () => keepAwake(false)
+  }, [active])
 
   const play = useCallback(
     async (from: number, to: number) => {
@@ -54,7 +60,7 @@ export function usePlayer(lines: PlayerLine[]) {
         }
       } catch (e) {
         if (run.current !== id) return
-        setError(errorMessage(e, '음성을 재생하지 못했습니다. 다시 시도해 주세요.'))
+        setError(e)
       }
       setIndex(null)
       setLoading(false)

@@ -2,20 +2,18 @@ import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, expect, it, vi } from 'vitest'
 import { baseContent, db, loadContent, resetEdit } from '@/lib/db'
+import { getApiKey, setApiKey } from '@/lib/api-key'
+import { exportBackup } from '@/lib/backup'
 import { localDate } from '@/lib/review'
 import { HomeScreen } from './HomeScreen'
-import { LoginForm, safeNext } from './LoginForm'
 import { ReviewScreen } from './ReviewScreen'
 import { QuestionEditor, StoryEditor } from './ScriptEditor'
 import { SettingsScreen } from './SettingsScreen'
 import { TopicScreen } from './TopicScreen'
 
-const replace = vi.fn()
-vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn(), replace }) }))
-
 beforeEach(async () => {
   sessionStorage.clear()
-  replace.mockReset()
+  localStorage.clear()
   await Promise.all(db.tables.map((t) => t.clear()))
 })
 const story2 = baseContent.stories[1]
@@ -130,7 +128,7 @@ it('주제: 이전 녹음도 모두 열 수 있다', () => {
   ]
   render(<TopicScreen content={baseContent} topic={baseContent.topics[0]} attempts={attempts} />)
   const links = screen.getAllByRole('link', { hidden: true }).map((l) => l.getAttribute('href'))
-  expect(links.filter((h) => h?.startsWith('/attempt/'))).toEqual(['/attempt/new', '/attempt/old'])
+  expect(links.filter((h) => h?.startsWith('/attempt?'))).toEqual(['/attempt?id=new', '/attempt?id=old'])
 })
 
 it('설정: 잘못된 백업 파일이면 이유를 알려준다', async () => {
@@ -140,20 +138,33 @@ it('설정: 잘못된 백업 파일이면 이유를 알려준다', async () => {
   expect(await screen.findByRole('alert')).toHaveTextContent('백업 파일')
 })
 
-it('로그인: 틀리면 이유를 보여주고 맞으면 원래 화면으로 간다', async () => {
-  const fetchMock = vi.fn().mockResolvedValueOnce(Response.json({ error: { code: 'wrong_passcode', message: '암호가 맞지 않습니다.' } }, { status: 401 }))
-  vi.stubGlobal('fetch', fetchMock)
-  window.history.replaceState({}, '', '/login?next=%2Fattempt%2Fa1')
-  render(<LoginForm />)
-  await userEvent.type(screen.getByLabelText('접속 암호'), 'x')
-  await userEvent.click(screen.getByRole('button', { name: '들어가기' }))
-  expect(await screen.findByRole('alert')).toHaveTextContent('맞지 않습니다')
-  fetchMock.mockResolvedValueOnce(new Response(null, { status: 204 }))
-  await userEvent.click(screen.getByRole('button', { name: '들어가기' }))
-  await waitFor(() => expect(replace).toHaveBeenCalledWith('/attempt/a1'))
+it('설정: API 키를 저장하고 지운다', async () => {
+  render(<SettingsScreen />)
+  const input = screen.getByLabelText('Gemini API 키')
+  expect(input).toHaveAttribute('type', 'password')
+  await userEvent.type(input, '한글')
+  await userEvent.click(screen.getByRole('button', { name: '키 저장' }))
+  expect(await screen.findByRole('alert')).toHaveTextContent('API 키')
+  await userEvent.clear(input)
+  await userEvent.type(input, 'AIza1')
+  await userEvent.click(screen.getByRole('button', { name: '키 저장' }))
+  expect(getApiKey()).toBe('AIza1')
+  expect(document.body.innerHTML).not.toContain('AIza1')
+  await userEvent.click(screen.getByRole('button', { name: '키 지우기' }))
+  expect(getApiKey()).toBeNull()
 })
 
-it('로그인: 다른 사이트 주소로는 보내지 않는다', () => {
-  for (const bad of ['//evil.com', 'https://evil.com', '/\\evil.com', null]) expect(safeNext(bad)).toBe('/')
-  expect(safeNext('/question/01-1/speak')).toBe('/question/01-1/speak')
+it('설정: 백업에 API 키가 들어가지 않는다', async () => {
+  setApiKey('AIza1')
+  expect(await exportBackup()).not.toContain('AIza1')
+})
+
+it('홈: 키가 없을 때만 설정으로 안내한다', async () => {
+  const { unmount } = render(<HomeScreen />)
+  expect(await screen.findByRole('link', { name: 'API 키 넣기' })).toHaveAttribute('href', '/settings')
+  unmount()
+  setApiKey('AIza1')
+  render(<HomeScreen />)
+  await screen.findByRole('region', { name: '선택주제' })
+  expect(screen.queryByRole('link', { name: 'API 키 넣기' })).toBeNull()
 })

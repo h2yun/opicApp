@@ -5,6 +5,7 @@ import { answerLines } from '@/lib/lines'
 import type { Content, Question } from '@/lib/schema'
 import { usePlayer } from '@/lib/use-player'
 import { Blank } from './Blank'
+import { ErrorNote } from './ErrorNote'
 import { Shell, StepNav } from './Shell'
 
 export function ShadowScreen({ content, question }: { content: Content; question: Question }) {
@@ -42,11 +43,7 @@ export function ShadowScreen({ content, question }: { content: Content; question
         ))}
       </ol>
       <div className="dock">
-        {error && (
-          <p className="error" role="alert">
-            {error}
-          </p>
-        )}
+        {!!error && <ErrorNote error={error} fallback="음성을 재생하지 못했습니다. 다시 시도해 주세요." />}
         <Link className="button primary" href={`/question/${question.id}/speak`}>
           이제 뼈대만 보고 말하기
         </Link>

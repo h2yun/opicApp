@@ -2,10 +2,13 @@
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { saveAttempt } from '@/lib/db'
+import { canLeave, setLeaveWarning } from '@/lib/leave-guard'
 import { questionLine } from '@/lib/lines'
+import { keepAwake } from '@/lib/native'
 import type { Content, Question } from '@/lib/schema'
 import { usePlayer } from '@/lib/use-player'
 import { MAX_SECONDS, useRecorder } from '@/lib/use-recorder'
+import { ErrorNote } from './ErrorNote'
 import { Shell, StepNav } from './Shell'
 import { SkeletonCard } from './SkeletonCard'
 
@@ -23,11 +26,28 @@ export function SpeakScreen({ question }: { content: Content; question: Question
     if (!blob?.size) return
     setSaveFailed(false)
     try {
-      router.push(`/attempt/${await saveAttempt({ questionId: question.id, audio: blob })}`)
+      router.push(`/attempt?id=${await saveAttempt({ questionId: question.id, audio: blob })}`)
     } catch {
       setSaveFailed(true)
     }
   }, [blob, question.id, router])
+  useEffect(() => {
+    if (state !== 'recording') return
+    setLeaveWarning('녹음 중이에요. 나가면 이 녹음은 사라져요. 나갈까요?')
+    keepAwake(true)
+    const guard = (e: MouseEvent) => {
+      if ((e.target as Element).closest('a') && !canLeave()) {
+        e.preventDefault()
+        e.stopPropagation()
+      }
+    }
+    document.addEventListener('click', guard, true)
+    return () => {
+      document.removeEventListener('click', guard, true)
+      setLeaveWarning(null)
+      keepAwake(false)
+    }
+  }, [state])
   // 분석보다 저장이 먼저다. 분석에 실패해도 녹음은 남는다.
   useEffect(() => void save(), [save])
 
@@ -39,22 +59,18 @@ export function SpeakScreen({ question }: { content: Content; question: Question
         <button disabled={state === 'recording'} onClick={() => (player.index === null ? player.playOne(0) : player.stop())}>
           {player.index === null ? '질문 듣기' : player.loading ? '음성 만드는 중…' : '멈추기'}
         </button>
-        {player.error && (
-          <p className="error" role="alert">
-            {player.error}
-          </p>
-        )}
+        {!!player.error && <ErrorNote error={player.error} fallback="음성을 재생하지 못했습니다. 다시 시도해 주세요." />}
       </section>
       <SkeletonCard items={question.skeleton} />
       <div className="dock">
         {state === 'denied' && (
           <p className="error" role="alert">
-            마이크를 쓸 수 없어요. 브라우저의 사이트 설정에서 마이크를 허용한 뒤 다시 눌러 주세요.
+            마이크를 쓸 수 없어요. 휴대폰 설정의 앱 권한에서 마이크를 허용한 뒤 다시 눌러 주세요.
           </p>
         )}
         {state === 'unsupported' && (
           <p className="error" role="alert">
-            마이크를 찾지 못했거나 이 브라우저가 녹음을 지원하지 않아요. Safari나 Chrome 최신 버전으로 열어 주세요.
+            마이크를 찾지 못했거나 다른 앱이 쓰고 있어요. 통화나 녹음 앱을 끄고 다시 눌러 주세요.
           </p>
         )}
         {empty && (

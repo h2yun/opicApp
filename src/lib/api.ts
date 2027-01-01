@@ -1,53 +1,37 @@
-import { feedbackSchema, lineAnalysisSchema, type Feedback, type LineAnalysis } from './schema'
+import { ApiError } from './api-error'
+import { getApiKey } from './api-key'
+import { createClient } from './gemini/client'
+import { analyzeLine, analyzeSpeech, normalizeAudioMime, synthesize } from './gemini/requests'
+import type { Feedback, LineAnalysis } from './schema'
 
 export type Voice = 'A' | 'B'
 
-export class ApiError extends Error {
-  constructor(public code: string, message: string) {
-    super(message)
-    this.name = 'ApiError'
-  }
+function client() {
+  const key = getApiKey()
+  if (!key) throw new ApiError('no_key')
+  return createClient(key)
 }
 
-let onUnauthorized = () => {}
-export const setUnauthorizedHandler = (fn: () => void) => {
-  onUnauthorized = fn
-}
-
-async function post(path: string, body: FormData | object): Promise<Response> {
-  const isForm = body instanceof FormData
-  let res: Response
-  try {
-    res = await fetch(path, {
-      method: 'POST',
-      body: isForm ? body : JSON.stringify(body),
-      headers: isForm ? undefined : { 'content-type': 'application/json' },
-    })
-  } catch {
-    throw new ApiError('network', '인터넷 연결을 확인하고 다시 시도해 주세요.')
-  }
-  if (res.ok) return res
-  const error = (await res.json().catch(() => null))?.error
-  if (error?.code === 'unauthorized') onUnauthorized()
-  throw new ApiError(error?.code ?? 'unknown', error?.message ?? '문제가 생겼습니다. 다시 시도해 주세요.')
+async function toBase64(blob: Blob): Promise<string> {
+  const bytes = new Uint8Array(await blob.arrayBuffer())
+  let binary = ''
+  for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000))
+  return btoa(binary)
 }
 
 export const api = {
-  async login(passcode: string): Promise<void> {
-    await post('/api/login', { passcode })
-  },
   async analyze(sentence: string, question: string): Promise<LineAnalysis> {
-    return lineAnalysisSchema.parse(await (await post('/api/analyze', { sentence, question })).json())
+    return analyzeLine(client(), { sentence, question })
   },
   async speech(text: string, voice: Voice, emotion: string): Promise<Blob> {
-    return (await post('/api/speech', { text, voice, emotion })).blob()
+    const { data, mimeType } = await synthesize(client(), text, voice, emotion)
+    const bytes = Uint8Array.from(atob(data), (c) => c.charCodeAt(0))
+    return new Blob([bytes], { type: mimeType === 'audio/mp3' ? 'audio/mpeg' : mimeType })
   },
-  async feedback(args: { audio: Blob; question: string; skeleton: string[]; script: string }): Promise<Feedback> {
-    const form = new FormData()
-    form.set('audio', args.audio, 'answer')
-    form.set('question', args.question)
-    form.set('skeleton', JSON.stringify(args.skeleton))
-    form.set('script', args.script)
-    return feedbackSchema.parse(await (await post('/api/feedback', form)).json())
+  async feedback({ audio, ...context }: { audio: Blob; question: string; skeleton: string[]; script: string }): Promise<Feedback> {
+    const gemini = client()
+    const mimeType = normalizeAudioMime(audio.type)
+    if (!mimeType) throw new ApiError('unsupported_audio')
+    return analyzeSpeech(gemini, { audio: await toBase64(audio), mimeType, ...context })
   },
 }
