@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, expect, it, vi } from 'vitest'
 import { baseContent, db, loadContent, resetEdit } from '@/lib/db'
@@ -14,6 +14,7 @@ const replace = vi.fn()
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn(), replace }) }))
 
 beforeEach(async () => {
+  sessionStorage.clear()
   replace.mockReset()
   await Promise.all(db.tables.map((t) => t.clear()))
 })
@@ -96,6 +97,40 @@ it('복습: 원래 표현을 먼저 보여주고 확인 뒤에 고친 표현을 
   expect(await screen.findByText(/오늘 복습을 마쳤어요/)).toBeVisible()
   expect((await db.reviews.get('r'))?.step).toBe(1)
   expect(screen.queryByText('Later')).toBeNull()
+})
+
+it('복습: 앱을 켜 둔 채 날짜가 바뀌면 다시 열 때 나온다', async () => {
+  vi.useFakeTimers({ now: new Date(2027, 0, 1, 22), toFake: ['Date'] })
+  await db.reviews.put({ id: 'r', attemptId: 'a', original: 'I go', improved: 'I went', reason: '과거', step: 0, dueDate: '2027-01-02' })
+  render(<ReviewScreen />)
+  expect(await screen.findByText(/오늘 복습을 마쳤어요/)).toBeVisible()
+  vi.setSystemTime(new Date(2027, 0, 2, 7))
+  act(() => void document.dispatchEvent(new Event('visibilitychange')))
+  expect(await screen.findByText('I go')).toBeVisible()
+  vi.useRealTimers()
+})
+
+it('편집: 저장하지 않고 나갔다 와도 쓰던 내용이 남는다', async () => {
+  const q = baseContent.questions[0]
+  const { unmount } = render(<QuestionEditor content={baseContent} question={q} />)
+  await userEvent.type(screen.getAllByRole('textbox', { name: /답변/ })[0], ' More words.')
+  unmount()
+  render(<QuestionEditor content={baseContent} question={q} />)
+  expect((screen.getAllByRole('textbox', { name: /답변/ })[0] as HTMLTextAreaElement).value).toMatch(/More words\.$/)
+  expect(screen.getByText(/저장하지 않은 내용/)).toBeVisible()
+  await userEvent.click(screen.getByRole('button', { name: '저장' }))
+  expect(await screen.findByText('저장했어요.')).toBeVisible()
+  expect(screen.queryByText(/저장하지 않은 내용/)).toBeNull()
+})
+
+it('주제: 이전 녹음도 모두 열 수 있다', () => {
+  const attempts = [
+    { id: 'old', questionId: '01-1', createdAt: 1, status: 'failed' as const },
+    { id: 'new', questionId: '01-1', createdAt: 2, status: 'done' as const },
+  ]
+  render(<TopicScreen content={baseContent} topic={baseContent.topics[0]} attempts={attempts} />)
+  const links = screen.getAllByRole('link', { hidden: true }).map((l) => l.getAttribute('href'))
+  expect(links.filter((h) => h?.startsWith('/attempt/'))).toEqual(['/attempt/new', '/attempt/old'])
 })
 
 it('설정: 잘못된 백업 파일이면 이유를 알려준다', async () => {

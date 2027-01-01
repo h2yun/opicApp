@@ -5,6 +5,7 @@ import { questionsUsing } from '@/lib/content'
 import { db } from '@/lib/db'
 import { isDue } from '@/lib/review'
 import { todayQuestion } from '@/lib/today'
+import { useToday } from '@/lib/use-today'
 import { useContent } from '@/lib/use-content'
 import { Shell } from './Shell'
 import { TopicMap } from './TopicMap'
@@ -12,7 +13,8 @@ import { TopicMap } from './TopicMap'
 export function HomeScreen() {
   const content = useContent()
   const attempts = useLiveQuery(() => db.attempts.toArray())
-  const due = useLiveQuery(async () => (await db.reviews.toArray()).filter((r) => isDue(r, new Date())).length)
+  const date = useToday()
+  const due = useLiveQuery(async () => (await db.reviews.toArray()).filter((r) => isDue(r, date)).length, [date])
   if (!content || !attempts) return null
   const today = todayQuestion(content, attempts)
 

@@ -3,6 +3,7 @@ import { beforeEach, expect, it } from 'vitest'
 import base from '@/content/content.json'
 import { exportBackup, importBackup } from './backup'
 import { db, loadContent, saveAttempt, saveStoryEdit } from './db'
+import { sampleFeedback } from './test-helpers'
 import { newReviewItem } from './review'
 import type { Content } from './schema'
 
@@ -40,4 +41,12 @@ it('가져오기는 이 기기에 남은 녹음과 다른 기록을 지우지 �
   await importBackup(json)
   expect(await (await db.attempts.get(id))?.audio?.text()).toBe('abc')
   expect(await db.attempts.get(later)).toBeDefined()
+})
+
+it('오래된 백업이 나중에 받은 피드백을 지우지 않는다', async () => {
+  const id = await saveAttempt({ questionId: '06-4', audio })
+  const old = await exportBackup()
+  await db.attempts.update(id, { status: 'done', feedback: sampleFeedback })
+  await importBackup(old)
+  expect(await db.attempts.get(id)).toMatchObject({ status: 'done', feedback: sampleFeedback })
 })

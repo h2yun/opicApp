@@ -7,6 +7,7 @@
 - ★는 준비 우선순위입니다. 수험생 자료의 질문 유형을 참고해 정했으며, 공식 출제 통계가 아닙니다.
 - 질문은 연습용으로 쓴 문장이라 실제 시험 문장과 다를 수 있습니다.
 - 세부 내용(날짜, 친구, 대화, 집 모습 등)은 지어낸 것입니다. 실제와 다르면 바꿔 주세요.
+- 주제, 질문, 이야기, 이야기 문장의 **번호는 바꾸지 마세요.** 앱의 연습 기록과 고친 대본이 번호로 연결됩니다. 새로 넣을 때는 쓰지 않은 번호를 붙입니다.
 
 # 핵심 이야기 7개
 
@@ -14,9 +15,9 @@
 
 **키워드:** 공연장, Antifreeze 첫 소절, 떼창, 소름
 
-- A couple of years ago, I finally got to see The Black Skirts live.
-- When the first notes of Antifreeze came on, the whole crowd started singing, and I got goosebumps.
-- I'd listened to that song hundreds of times through my earphones, but hearing it live was a completely different experience.
+1. A couple of years ago, I finally got to see The Black Skirts live.
+2. When the first notes of Antifreeze came on, the whole crowd started singing, and I got goosebumps.
+3. I'd listened to that song hundreds of times through my earphones, but hearing it live was a completely different experience.
 
 **쓰는 곳:** 음악감상하기 경험
 
@@ -24,10 +25,10 @@
 
 **키워드:** 공원, 익숙한 노래, 끝까지 들음, 웃으며 집으로
 
-- I was in the park near my place when I suddenly heard a familiar song.
-- It was a street singer playing Antifreeze, my favorite song by The Black Skirts.
-- I was only going to stop for a second, but I ended up staying until the very last song.
-- I went home with the biggest smile on my face.
+1. I was in the park near my place when I suddenly heard a familiar song.
+2. It was a street singer playing Antifreeze, my favorite song by The Black Skirts.
+3. I was only going to stop for a second, but I ended up staying until the very last song.
+4. I went home with the biggest smile on my face.
 
 **쓰는 곳:** 공원가기 경험, 걷기 경험, 조깅 경험
 
@@ -35,10 +36,10 @@
 
 **키워드:** 맑음, 소나기, 카페로 대피, 수건과 공짜 라떼
 
-- It was sunny when I left home, but out of nowhere, it started pouring.
-- I didn't have an umbrella, so I ran into the nearest cafe, completely soaked.
-- The owner handed me a towel and a hot latte, and told me it was on the house.
-- So I just sat by the window, listened to music, and waited for the rain to stop.
+1. It was sunny when I left home, but out of nowhere, it started pouring.
+2. I didn't have an umbrella, so I ran into the nearest cafe, completely soaked.
+3. The owner handed me a towel and a hot latte, and told me it was on the house.
+4. So I just sat by the window, listened to music, and waited for the rain to stop.
 
 **쓰는 곳:** 카페가기 경험, 날씨·계절 경험
 
@@ -46,10 +47,10 @@
 
 **키워드:** 스쿼트, 무거운 바벨, 떨어뜨림, 손목, 자세 먼저
 
-- I was doing squats at the gym, and I put way too much weight on the bar.
-- I lost my balance, dropped the barbell, and hurt my wrist.
-- The next day, it was so swollen that I couldn't even hold a cup of coffee.
-- Since then, I've always checked my form first and added weight slowly.
+1. I was doing squats at the gym, and I put way too much weight on the bar.
+2. I lost my balance, dropped the barbell, and hurt my wrist.
+3. The next day, it was so swollen that I couldn't even hold a cup of coffee.
+4. Since then, I've always checked my form first and added weight slowly.
 
 **쓰는 곳:** 헬스 경험, 건강 경험, 롤플레이: 공연 티켓 13 관련 경험
 
@@ -57,10 +58,10 @@
 
 **키워드:** 제주, 밤바람, 텐트, 차에서 잠, 일출
 
-- Last summer, I went camping on the beach in Jeju with two of my friends.
-- In the middle of the night, the wind got so strong that our tent almost blew away.
-- We were holding on to it, screaming and laughing at the same time.
-- In the end, we gave up, slept in the car, and woke up to the most beautiful sunrise.
+1. Last summer, I went camping on the beach in Jeju with two of my friends.
+2. In the middle of the night, the wind got so strong that our tent almost blew away.
+3. We were holding on to it, screaming and laughing at the same time.
+4. In the end, we gave up, slept in the car, and woke up to the most beautiful sunrise.
 
 **쓰는 곳:** 국내여행 경험, 캠핑하기 경험, 해변가기 경험
 
@@ -68,10 +69,10 @@
 
 **키워드:** 카지노, 조금 땀, 휴대폰 꺼짐, 경비원, 영수증 지도
 
-- On my first night in Macau, I went to a casino just for fun, and I actually won a little money.
-- But when I came out, my phone was dead, and I had no idea how to get back to my hotel.
-- Luckily, a security guard drew me a map on the back of a receipt.
-- Thanks to him, I found the hotel, and I still keep that receipt in my wallet.
+1. On my first night in Macau, I went to a casino just for fun, and I actually won a little money.
+2. But when I came out, my phone was dead, and I had no idea how to get back to my hotel.
+3. Luckily, a security guard drew me a map on the back of a receipt.
+4. Thanks to him, I found the hotel, and I still keep that receipt in my wallet.
 
 **쓰는 곳:** 해외여행 경험, 휴대폰·인터넷 경험, 교통 경험
 
@@ -79,16 +80,16 @@
 
 **키워드:** 해리포터 정주행, 오븐 치킨, 연기, 배달
 
-- I decided to stay home all day and have a Harry Potter marathon.
-- I put some chicken in the oven, got completely lost in the movie, and forgot all about it.
-- Suddenly, the kitchen was full of smoke, and the fire alarm went off.
-- I ended up ordering delivery and finishing the movie with all the windows open.
+1. I decided to stay home all day and have a Harry Potter marathon.
+2. I put some chicken in the oven, got completely lost in the movie, and forgot all about it.
+3. Suddenly, the kitchen was full of smoke, and the fire alarm went off.
+4. I ended up ordering delivery and finishing the movie with all the windows open.
 
 **쓰는 곳:** 영화보기 경험, 집에서 보내는 휴가 경험, 집 경험
 
 # 선택주제 12개
 
-## 음악감상하기
+## 01. 음악감상하기
 
 ### Q1. 묘사 ★★★
 
@@ -122,7 +123,7 @@ When I was younger, I used to listen to whatever was on the charts. I didn't rea
 
 Oh, I have the perfect story for this. **A couple of years ago, I finally got to see The Black Skirts live.** I'd been a fan for years, so I was super nervous, which is funny because I wasn't the one singing. **When the first notes of Antifreeze came on, the whole crowd started singing, and I got goosebumps.** **I'd listened to that song hundreds of times through my earphones, but hearing it live was a completely different experience.** There was this stranger next to me, and by the end of the song, we were singing together like old friends. I lost my voice the next day, but it was totally worth it. Ever since that night, I've been trying to catch at least one indie show a year.
 
-## 영화보기
+## 02. 영화보기
 
 ### Q1. 묘사 ★★★
 
@@ -156,7 +157,7 @@ Okay, this is a little embarrassing. It was a cold winter day, and I had nothing
 
 It's changed a lot. When I was a kid, going to the movies was a big event. I remember waiting for each new Harry Potter movie and going to see it with popcorn in my hands. Now, people just open an app and watch whatever they want on the couch. It's definitely cheaper and more convenient. On the other hand, I think we've lost something. At home, I pause the movie, check my phone, and get distracted. In a theater, you laugh and cry with a room full of strangers. So I watch most movies at home, but I still save the big ones for the theater.
 
-## 집에서 보내는 휴가
+## 03. 집에서 보내는 휴가
 
 ### Q1. 묘사 ★★★
 
@@ -182,7 +183,7 @@ My last vacation was about four days long. On the first day, I did absolutely no
 
 You'd think nothing ever happens at home, but let me tell you about my last vacation. It was the very first day. **I decided to stay home all day and have a Harry Potter marathon.** No plans, no people, just me and my couch. **I put some chicken in the oven, got completely lost in the movie, and forgot all about it.** **Suddenly, the kitchen was full of smoke, and the fire alarm went off.** My neighbor even knocked on my door to check if I was okay. I was so embarrassed! **I ended up ordering delivery and finishing the movie with all the windows open.** Looking back, it was actually a pretty fun day. If everything had gone as planned, I probably wouldn't even remember it.
 
-## 헬스
+## 04. 헬스
 
 ### Q1. 묘사 ★★
 
@@ -208,7 +209,7 @@ I go to the gym three times a week, and I follow a three-day split. That means I
 
 Oh, I'll never forget this one. It was leg day, the last day of my three-day split. **I was doing squats at the gym, and I put way too much weight on the bar.** There was this really fit guy next to me, and I guess I wanted to look strong. Big mistake! **I lost my balance, dropped the barbell, and hurt my wrist.** It made such a loud noise that the whole gym went quiet and looked at me. I don't know what hurt more, my wrist or my pride. **The next day, it was so swollen that I couldn't even hold a cup of coffee.** I had to take a whole month off. **Since then, I've always checked my form first and added weight slowly.** It's not a competition, you know? I just try to do a little better than last week.
 
-## 카페가기
+## 05. 카페가기
 
 ### Q1. 묘사 ★★★
 
@@ -242,7 +243,7 @@ Oh, I remember this one really well. I was taking a walk one afternoon. **It was
 
 When I was younger, a cafe was just a place to drink coffee and chat. Now, it's so much more than that. People study, work, and even hold meetings there. Cafes look different, too. They used to be pretty simple, but these days, a lot of them are designed for taking pictures. Ordering has also changed. I used to talk to the staff, but now, I just tap a screen. It's faster, but it feels a little cold. That's why I prefer small neighborhood cafes, where somebody actually remembers your face.
 
-## 공원가기
+## 06. 공원가기
 
 ### Q1. 묘사 ★★★
 
@@ -276,7 +277,7 @@ The last time I went was just last weekend. I'd been stuck inside all week, so I
 
 I have to tell you about something that happened last fall. It was a cool evening, and I'd gone out for a quick jog. **I was in the park near my place when I suddenly heard a familiar song.** I took out my earphones because I thought it was coming from my phone. But it wasn't! **It was a street singer playing Antifreeze, my favorite song by The Black Skirts.** What are the chances? **I was only going to stop for a second, but I ended up staying until the very last song.** There were maybe twenty people there, and by the end, we were all singing along. I didn't get much exercise that day, but who cares? **I went home with the biggest smile on my face.** I've been to big concerts before, but that little show in the park felt just as special. Every time I pass that spot now, I slow down a little, just in case.
 
-## 걷기
+## 07. 걷기
 
 ### Q1. 묘사 ★★
 
@@ -302,7 +303,7 @@ I walk almost every day, usually for about thirty minutes after dinner. I don't 
 
 Well, one day, I'd had a really terrible day, so I went for a walk to calm down. **I was in the park near my place when I suddenly heard a familiar song.** At first, I thought I was imagining it. **It was a street singer playing Antifreeze, my favorite song by The Black Skirts.** **I was only going to stop for a second, but I ended up staying until the very last song.** It was like the song was just for me. I even bought a coffee for the singer to say thank you. **I went home with the biggest smile on my face.** If I had stayed home and felt sorry for myself, I would've missed the whole thing. So now, whenever I'm having a bad day, I put on my shoes and go for a walk. Most of the time, nothing happens, but you never know.
 
-## 조깅
+## 08. 조깅
 
 ### Q1. 묘사 ★★
 
@@ -328,7 +329,7 @@ I go jogging about twice a week. Before I start, I stretch for at least ten minu
 
 This one always makes me laugh. I was training for my first five-kilometer race, and I was determined to beat my best time that day. Everything was going perfectly. **I was in the park near my place when I suddenly heard a familiar song.** **It was a street singer playing Antifreeze, my favorite song by The Black Skirts.** I looked at my watch, and then I looked at the singer. The watch lost. **I was only going to stop for a second, but I ended up staying until the very last song.** It was my slowest run ever: five kilometers in an hour and a half! But honestly, I didn't care. **I went home with the biggest smile on my face.** I did finish that race a month later, and guess what I was listening to when I crossed the finish line? That exact song.
 
-## 국내여행
+## 09. 국내여행
 
 ### Q1. 묘사 ★★★
 
@@ -354,7 +355,7 @@ I'm not a big planner, to be honest. If I'm going to Jeju, I book a flight, a re
 
 That has to be my trip to Jeju. **Last summer, I went camping on the beach in Jeju with two of my friends.** During the day, everything was perfect. We drove along the coast, swam, and grilled some black pork for dinner. **In the middle of the night, the wind got so strong that our tent almost blew away.** They say Jeju is famous for its wind, and now I know why. **We were holding on to it, screaming and laughing at the same time.** **In the end, we gave up, slept in the car, and woke up to the most beautiful sunrise.** None of us said anything for a while. We just sat there, wrapped in blankets, watching the sun come up. We'd planned that trip for weeks, but the best part was something we hadn't planned at all. We still talk about it every time we meet.
 
-## 해외여행
+## 10. 해외여행
 
 ### Q1. 묘사 ★★★
 
@@ -380,7 +381,7 @@ When I go abroad, I don't rush around to see all the famous places. I pick one o
 
 I'll never forget what happened in Macau. **On my first night in Macau, I went to a casino just for fun, and I actually won a little money.** I'd never been to a casino before, so I was shaking the whole time. I felt like a movie star for about ten minutes. **But when I came out, my phone was dead, and I had no idea how to get back to my hotel.** It was almost midnight, and every building looked the same to me. **Luckily, a security guard drew me a map on the back of a receipt.** We could hardly understand each other, but he kept smiling and pointing. **Thanks to him, I found the hotel, and I still keep that receipt in my wallet.** I spent all the money I'd won on egg tarts the next morning. So I didn't come home rich, but I came home with a great story. Now I never travel without a power bank.
 
-## 캠핑하기
+## 11. 캠핑하기
 
 ### Q1. 묘사 ★★
 
@@ -406,7 +407,7 @@ The first thing we do is set up the tent, and that usually leads to a small argu
 
 Oh, I've got a good one. **Last summer, I went camping on the beach in Jeju with two of my friends.** It was our first time camping, so we had no idea what we were doing. We didn't even secure the tent properly, and Jeju is the windiest place in Korea! **In the middle of the night, the wind got so strong that our tent almost blew away.** **We were holding on to it, screaming and laughing at the same time.** One of my friends actually ran after a flying chair in his underwear! **In the end, we gave up, slept in the car, and woke up to the most beautiful sunrise.** We were exhausted, but we couldn't stop laughing. After that, I bought better gear and learned how to set up a tent the right way. We've already planned our next trip, and this time, I'm in charge of the tent.
 
-## 해변가기
+## 12. 해변가기
 
 ### Q1. 묘사 ★★★
 
@@ -434,7 +435,7 @@ The most memorable one has to be from my Jeju trip. **Last summer, I went campin
 
 # 돌발주제 8개
 
-## 집
+## 13. 집
 
 ### Q1. 묘사 ★★★
 
@@ -452,7 +453,7 @@ I live in a small apartment, but I really like it. When you come in, the kitchen
 
 The worst one was definitely the chicken incident. It was a lazy Sunday. **I decided to stay home all day and have a Harry Potter marathon.** **I put some chicken in the oven, got completely lost in the movie, and forgot all about it.** **Suddenly, the kitchen was full of smoke, and the fire alarm went off.** I turned off the oven, opened every window, and waved a towel under the alarm until it stopped. Then I called the building manager to explain that there was no fire. **I ended up ordering delivery and finishing the movie with all the windows open.** It took three days to get rid of the smell. Since then, I've never left the kitchen without setting a timer first.
 
-## 음식점
+## 14. 음식점
 
 ### Q1. 묘사 ★★★
 
@@ -470,7 +471,7 @@ There's a small noodle place near my home that I go to all the time. It's been t
 
 The biggest change is probably delivery. When I was young, my family ate at home almost every night, and ordering food was a special treat. Now, I can get almost anything delivered in thirty minutes. I have to admit, it saved me the day I burned my chicken. The downside is that people cook less and eat alone more often. At the same time, people care more about their health than before. They check calories and look for fresh food. So we've become lazier and healthier at the same time, which is kind of funny.
 
-## 휴대폰·인터넷
+## 15. 휴대폰·인터넷
 
 ### Q1. 습관 ★★★
 
@@ -488,7 +489,7 @@ I use my phone for pretty much everything. It wakes me up in the morning, and it
 
 The worst timing ever was on a trip abroad. **On my first night in Macau, I went to a casino just for fun, and I actually won a little money.** I'd been taking pictures all day, so I should have seen it coming. **But when I came out, my phone was dead, and I had no idea how to get back to my hotel.** That's when I realized I didn't even remember the name of the hotel. Everything was on my phone! I could only describe what the building looked like. **Luckily, a security guard drew me a map on the back of a receipt.** **Thanks to him, I found the hotel, and I still keep that receipt in my wallet.** After that, I bought a power bank, and I also write down important things on paper. It sounds old-fashioned, but paper never runs out of battery.
 
-## 교통
+## 16. 교통
 
 ### Q1. 묘사 ★★★
 
@@ -506,7 +507,7 @@ In Korea, public transportation is really good, especially in big cities. Most p
 
 I had a really hard time getting back to my hotel once. **On my first night in Macau, I went to a casino just for fun, and I actually won a little money.** I was having so much fun that I missed the last shuttle bus. **But when I came out, my phone was dead, and I had no idea how to get back to my hotel.** I couldn't call a taxi or check the map. I walked up and down the same street three times. **Luckily, a security guard drew me a map on the back of a receipt.** It turned out that I was only ten minutes away on foot! **Thanks to him, I found the hotel, and I still keep that receipt in my wallet.** I've learned to check the route before I leave, not on the way. And I always take a screenshot of the map, just in case.
 
-## 날씨·계절
+## 17. 날씨·계절
 
 ### Q1. 묘사 ★★★
 
@@ -524,7 +525,7 @@ Korea has four seasons, and they're all very different. Spring is warm and full 
 
 That happens a lot in summer, but one day really stands out. I was planning to spend the whole afternoon at the park. **It was sunny when I left home, but out of nowhere, it started pouring.** The forecast had said zero percent chance of rain. Zero! **I didn't have an umbrella, so I ran into the nearest cafe, completely soaked.** **The owner handed me a towel and a hot latte, and told me it was on the house.** **So I just sat by the window, listened to music, and waited for the rain to stop.** My plan was completely ruined, but I ended up finding my favorite cafe. So I don't really get upset about rain anymore. I still don't trust the forecast, though.
 
-## 재활용
+## 18. 재활용
 
 ### Q1. 묘사 ★★★
 
@@ -542,7 +543,7 @@ Recycling is a big part of daily life in Korea. You have to separate everything:
 
 I keep three small boxes in my kitchen: one for paper, one for plastic, and one for everything else. Whenever I finish something, I rinse it and put it in the right box. I order a lot of delivery, so the plastic box fills up embarrassingly fast. Then on Sunday night, I take everything downstairs. I put in my earphones, and it usually takes about two songs. I used to just throw things in without washing them, but a neighbor showed me how to do it properly. Now I'm the one telling my friends off.
 
-## 쇼핑
+## 19. 쇼핑
 
 ### Q1. 습관 ★★★
 
@@ -560,7 +561,7 @@ I do most of my shopping online these days. It's cheaper, and things arrive the 
 
 Last year, I bought a tent online because my old one was useless in the wind. The reviews were great, and it was on sale, so I was pretty excited. But when it arrived, it was tiny. I'd ordered the one for kids! I hadn't read the description carefully because I was in such a hurry. I called customer service and explained the situation. They were really nice about it, but I had to pay for the return shipping. I exchanged it for the right size, and it's been great. Now I always check the size twice before I click.
 
-## 건강
+## 20. 건강
 
 ### Q1. 습관 ★★★
 
@@ -580,7 +581,7 @@ The worst injury I've had was from working out. **I was doing squats at the gym,
 
 # 11~13번
 
-## 롤플레이: 공연 티켓
+## 21. 롤플레이: 공연 티켓
 
 ### Q1. 11 질문하기 ★★★
 
@@ -608,7 +609,7 @@ Yes, actually, something like that happened to me last year. I had plans to go b
 
 # 14~15번
 
-## 고난도: 음악
+## 22. 고난도: 음악
 
 ### Q1. 14 비교 ★★★
 
@@ -628,7 +629,7 @@ Streaming has completely changed the way we listen to music. The good thing is t
 
 # 1번
 
-## 자기소개
+## 23. 자기소개
 
 ### Q1. 소개 ★★★
 

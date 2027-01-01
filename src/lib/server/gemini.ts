@@ -1,6 +1,6 @@
 import { GoogleGenAI } from '@google/genai'
 import { z } from 'zod'
-import { feedbackSchema, lineAnalysisSchema, type Feedback, type LineAnalysis } from '@/lib/schema'
+import { feedbackSchema, lineAnalysisSchema, type Feedback, type FeedbackPoint, type LineAnalysis } from '@/lib/schema'
 import { ANALYZE_PROMPT, FEEDBACK_PROMPT } from './prompts'
 
 export type GeminiClient = {
@@ -39,7 +39,13 @@ async function call(client: GeminiClient, req: Record<string, unknown>) {
   }
 }
 
-async function callJson<T>(client: GeminiClient, schema: z.ZodType<T>, system: string, input: unknown[]): Promise<T> {
+async function callJson<T, R = T>(
+  client: GeminiClient,
+  schema: z.ZodType<T>,
+  system: string,
+  input: unknown[],
+  refine: (value: T) => R = (value) => value as unknown as R,
+): Promise<R> {
   let cause: unknown
   for (let attempt = 0; attempt < 2; attempt++) {
     const res = await call(client, {
@@ -49,7 +55,7 @@ async function callJson<T>(client: GeminiClient, schema: z.ZodType<T>, system: s
       response_format: { type: 'text', mime_type: 'application/json', schema: z.toJSONSchema(schema, { io: 'input' }) },
     })
     try {
-      return schema.parse(JSON.parse(res.output_text ?? ''))
+      return refine(schema.parse(JSON.parse(res.output_text ?? '')))
     } catch (e) {
       cause = e
     }
@@ -75,20 +81,12 @@ export async function synthesize(client: GeminiClient, text: string, voice: 'A' 
 
 const normalize = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
 
-// 모델이 빈 항목이나 4개 이상을 보내도 버리지 않고 analyzeSpeech에서 정리한다.
+// 모델이 빈 항목이나 4개 이상을 보내도 버리지 않고 cleanFeedback에서 정리한다.
 const looseFeedbackSchema = feedbackSchema.extend({
   points: z.array(z.object({ original: z.string(), improved: z.string(), reason: z.string() })),
 })
 
-export async function analyzeSpeech(
-  client: GeminiClient,
-  args: { audio: string; mimeType: string; question: string; skeleton: string[]; script: string },
-): Promise<Feedback> {
-  const { audio, mimeType, ...context } = args
-  const r = await callJson(client, looseFeedbackSchema, FEEDBACK_PROMPT, [
-    { type: 'text', text: JSON.stringify(context) },
-    { type: 'audio', data: audio, mime_type: mimeType },
-  ])
+function cleanFeedback(r: z.infer<typeof looseFeedbackSchema>): Feedback {
   const transcript = r.transcript.trim()
   if (!r.heardSpeech || !transcript) {
     return {
@@ -100,10 +98,27 @@ export async function analyzeSpeech(
     }
   }
   const spoken = normalize(transcript)
-  const points = r.points
-    .filter((p) => normalize(p.original) && p.improved.trim() && p.reason.trim() && spoken.includes(normalize(p.original)))
-    .slice(0, 3)
-  return { ...r, transcript, points }
+  const points = new Map<string, FeedbackPoint>()
+  for (const p of r.points) {
+    const original = normalize(p.original)
+    if (original && spoken.includes(original) && p.improved.trim() && p.reason.trim() && !points.has(original))
+      points.set(original, p)
+  }
+  // 지적은 있었는데 쓸 수 있는 것이 없으면 "고칠 점 없음"으로 보이지 않게 다시 요청한다.
+  if (r.points.length > 0 && points.size === 0) throw new Error('고칠 점이 전사문과 맞지 않습니다')
+  return { ...r, transcript, points: [...points.values()].slice(0, 3) }
+}
+
+export function analyzeSpeech(
+  client: GeminiClient,
+  args: { audio: string; mimeType: string; question: string; skeleton: string[]; script: string },
+): Promise<Feedback> {
+  const { audio, mimeType, ...context } = args
+  const input = [
+    { type: 'text', text: JSON.stringify(context) },
+    { type: 'audio', data: audio, mime_type: mimeType },
+  ]
+  return callJson(client, looseFeedbackSchema, FEEDBACK_PROMPT, input, cleanFeedback)
 }
 
 const MIMES = {

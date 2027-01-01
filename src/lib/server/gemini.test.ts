@@ -59,6 +59,17 @@ it('전사문에 없는 표현을 지적하면 그 항목을 뺀다', async () =
   expect((await analyzeSpeech(client(json({ ...feedback, points: [fake, point] })), args)).points).toEqual([point])
 })
 
+it('고칠 점이 모두 전사문과 다르면 고칠 점이 없다고 하지 않는다', async () => {
+  const fake = { ...point, original: 'I eated pizza' }
+  const wrong = json({ ...feedback, points: [fake] })
+  expect((await analyzeSpeech(client(wrong, json(feedback)), args)).points).toEqual([point])
+  await expect(analyzeSpeech(client(wrong), args)).rejects.toMatchObject({ code: 'bad_response' })
+  expect((await analyzeSpeech(client(json({ ...feedback, points: [] })), args)).points).toEqual([])
+})
+
+it('같은 표현을 두 번 지적하면 하나만 남긴다', async () =>
+  expect((await analyzeSpeech(client(json({ ...feedback, points: [point, point] })), args)).points).toEqual([point]))
+
 it('음성은 목소리를 나눠 만든다', async () => {
   const c = client({ output_audio: { data: 'QUJD', mime_type: 'audio/mp3' } })
   expect(await synthesize(c, 'Hi', 'B', 'casual')).toEqual({ data: 'QUJD', mimeType: 'audio/mp3' })

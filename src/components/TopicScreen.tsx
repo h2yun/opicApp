@@ -4,6 +4,8 @@ import type { Content, Question, Topic } from '@/lib/schema'
 import { byPriority } from '@/lib/today'
 import { Shell } from './Shell'
 
+const when = new Intl.DateTimeFormat('ko', { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })
+
 const storyIds = (q: Question) => [...new Set(q.parts.flatMap((p) => (p.type === 'core' ? [p.storyId] : [])))]
 
 export function TopicScreen({ content, topic, attempts }: { content: Content; topic: Topic; attempts: Attempt[] }) {
@@ -40,9 +42,17 @@ export function TopicScreen({ content, topic, attempts }: { content: Content; to
                 </Link>
               </div>
               {mine.length > 0 && (
-                <p className="small">
-                  {mine.length}번 연습함 · <Link href={`/attempt/${mine[0].id}`}>최근 피드백 보기</Link>
-                </p>
+                <details className="history">
+                  <summary>{mine.length}번 연습함</summary>
+                  <ul>
+                    {mine.map((a) => (
+                      <li key={a.id}>
+                        <Link href={`/attempt/${a.id}`}>{when.format(a.createdAt)}</Link>
+                        {a.status !== 'done' && <span className="muted"> 분석 전</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
               )}
             </li>
           )

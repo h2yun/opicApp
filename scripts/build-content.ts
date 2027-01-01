@@ -16,6 +16,12 @@ const field = (block: string, name: string) =>
 export function parseScripts(markdown: string): Content {
   const content: Content = { stories: [], topics: [], questions: [] }
   const cores = new Map<string, { storyId: string; index: number }>()
+  // 번호는 앱의 기록과 고친 대본이 가리키는 값이라 겹치면 안 된다.
+  const used = new Set<string>()
+  const claim = (label: string) => {
+    if (used.has(label)) throw new Error(`번호가 겹칩니다: ${label}`)
+    used.add(label)
+  }
 
   for (const section of markdown.split(/^# /m).slice(1)) {
     const heading = section.split('\n', 1)[0]
@@ -24,7 +30,11 @@ export function parseScripts(markdown: string): Content {
       for (const block of section.split(/^## /m).slice(1)) {
         const head = block.match(/^이야기 (\d+)\. (.+)/)
         if (!head) throw new Error(`이야기 제목을 읽을 수 없습니다: ${block.split('\n', 1)[0]}`)
-        const sentences = [...block.matchAll(/^- (.+)$/gm)].map((m) => m[1].trim())
+        claim(`이야기 ${head[1]}`)
+        const numbered = [...block.matchAll(/^(\d+)\. (.+)$/gm)].map((m) => [Number(m[1]), m[2].trim()] as const)
+        const sentences = numbered.toSorted((a, b) => a[0] - b[0]).map((n) => n[1])
+        if (numbered.map((n) => n[0]).sort((a, b) => a - b).some((n, i) => n !== i + 1))
+          throw new Error(`이야기 ${head[1]}: 문장 번호는 1부터 빠짐없이 하나씩 있어야 합니다`)
         sentences.forEach((en, index) => cores.set(en, { storyId: head[1], index }))
         content.stories.push({
           id: head[1],
@@ -40,13 +50,17 @@ export function parseScripts(markdown: string): Content {
     if (!group) continue
 
     for (const topicBlock of section.split(/^## /m).slice(1)) {
-      const topicId = String(content.topics.length + 1).padStart(2, '0')
-      content.topics.push({ id: topicId, name: topicBlock.split('\n', 1)[0].trim(), group })
+      const topic = topicBlock.match(/^(\d{2})\. (.+)/)
+      if (!topic) throw new Error(`주제 번호를 읽을 수 없습니다: ${topicBlock.split('\n', 1)[0]}`)
+      const topicId = topic[1]
+      claim(`주제 ${topicId}`)
+      content.topics.push({ id: topicId, name: topic[2].trim(), group })
 
       for (const block of topicBlock.split(/^### /m).slice(1)) {
         const head = block.match(/^Q(\d+)\. (.+?) (★+)\s*$/m)
         if (!head) throw new Error(`${topicId}: 질문 제목을 읽을 수 없습니다: ${block.split('\n', 1)[0]}`)
         const id = `${topicId}-${head[1]}`
+        claim(`질문 ${id}`)
         const question = field(block, '질문')
         const skeleton = field(block, '뼈대')
         if (!question || !skeleton) throw new Error(`${id}: 질문이나 뼈대가 없습니다`)

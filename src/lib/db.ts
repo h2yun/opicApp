@@ -111,6 +111,9 @@ export function requestFeedback(attemptId: string): Promise<Attempt> {
 
 // 음성과 문장 분석
 
+/** 다시 쓰려고 저장하는 것이라, 저장 공간이 없어도 받은 결과는 그대로 쓴다. */
+const keep = (write: PromiseLike<unknown>) => Promise.resolve(write).catch(() => {})
+
 const speechRuns = new Map<string, Promise<Blob>>()
 
 export function getSpeech(text: string, voice: Voice, emotion: string): Promise<Blob> {
@@ -119,7 +122,7 @@ export function getSpeech(text: string, voice: Voice, emotion: string): Promise<
     const saved = await db.speech.get(key)
     if (saved) return saved.audio
     const audio = await api.speech(text, voice, emotion)
-    await db.speech.put({ key, audio })
+    await keep(db.speech.put({ key, audio }))
     return audio
   })
 }
@@ -130,7 +133,7 @@ export function getAnalysis(sentence: string, question: string): Promise<LineAna
   return once(analysisRuns, sentence, async () => {
     const saved = await db.analyses.get(sentence)
     const result = saved ?? (await api.analyze(sentence, question))
-    if (!saved) await db.analyses.put({ ...result, sentence })
+    if (!saved) await keep(db.analyses.put({ ...result, sentence }))
     const { ko, tense, grammar, whyGood, howToReuse } = result
     return { ko, tense, grammar, whyGood, howToReuse }
   })

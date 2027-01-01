@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { db } from '@/lib/db'
 import { gradeReview, isDue, type ReviewItem } from '@/lib/review'
+import { useToday } from '@/lib/use-today'
 import { Shell } from './Shell'
 
 function Card({ item }: { item: ReviewItem }) {
@@ -34,7 +35,8 @@ function Card({ item }: { item: ReviewItem }) {
 }
 
 export function ReviewScreen() {
-  const items = useLiveQuery(async () => (await db.reviews.orderBy('dueDate').toArray()).filter((r) => isDue(r, new Date())))
+  const date = useToday()
+  const items = useLiveQuery(async () => (await db.reviews.orderBy('dueDate').toArray()).filter((r) => isDue(r, date)), [date])
   if (!items) return null
   return (
     <Shell title="복습" back="/">

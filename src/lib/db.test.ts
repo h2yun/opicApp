@@ -53,6 +53,13 @@ it('같은 문장은 음성을 한 번만 요청한다', async () => {
   expect(fetchMock).toHaveBeenCalledTimes(2)
 })
 
+it('저장 공간이 없어도 받은 음성은 들려준다', async () => {
+  fetchMock.mockResolvedValue(new Response(audio))
+  const put = vi.spyOn(db.speech, 'put').mockRejectedValue(new Error('QuotaExceededError'))
+  expect(await (await getSpeech('Hi', 'A', 'casual')).text()).toBe('abc')
+  put.mockRestore()
+})
+
 it('문장 분석은 기기에 저장해 다시 쓴다', async () => {
   const analysis = { ko: '안녕', tense: '현재', grammar: '인사', whyGood: '자연', howToReuse: '첫인사' }
   fetchMock.mockResolvedValue(Response.json(analysis))

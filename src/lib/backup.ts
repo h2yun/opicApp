@@ -44,15 +44,16 @@ export async function exportBackup(): Promise<string> {
   })
 }
 
-/** 전체를 검증한 뒤에만 쓴다. 같은 id는 덮어쓰고 나머지는 그대로 둔다. */
+/** 전체를 검증한 뒤에만 쓴다. 같은 id는 덮어쓰고 나머지는 그대로 둔다. 이 기기의 녹음과 이미 받은 피드백은 지우지 않는다. */
 export async function importBackup(json: string): Promise<void> {
   const data = backupSchema.parse(JSON.parse(json))
   await db.transaction('rw', [db.storyEdits, db.questionEdits, db.attempts, db.reviews, db.analyses], async () => {
     await db.storyEdits.bulkPut(data.storyEdits)
     await db.questionEdits.bulkPut(data.questionEdits)
     for (const a of data.attempts) {
-      const audio = (await db.attempts.get(a.id))?.audio
-      await db.attempts.put(audio ? { ...a, audio } : a)
+      const mine = await db.attempts.get(a.id)
+      if (mine?.status === 'done' && a.status !== 'done') continue
+      await db.attempts.put(mine?.audio ? { ...a, audio: mine.audio } : a)
     }
     await db.reviews.bulkPut(data.reviews)
     await db.analyses.bulkPut(data.analyses)

@@ -26,6 +26,6 @@ export function gradeReview(item: ReviewItem, correct: boolean, now: Date): Revi
   return { ...item, step, dueDate: dueAfter(step, now) }
 }
 
-export function isDue(item: ReviewItem, now: Date): boolean {
-  return item.dueDate <= localDate(now)
+export function isDue(item: ReviewItem, now: Date | string): boolean {
+  return item.dueDate <= (typeof now === 'string' ? now : localDate(now))
 }
